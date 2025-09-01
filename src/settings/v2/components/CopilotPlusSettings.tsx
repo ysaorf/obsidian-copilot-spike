@@ -28,19 +28,21 @@ export const CopilotPlusSettings: React.FC = () => {
   const keyOptions: { value: AcceptKeyOption; label: string }[] = [
     { value: "Tab", label: "Tab" },
     { value: "Space", label: "Space" },
-    { value: "ArrowRight", label: "Right Arrow" },
+    { value: "ArrowRight", label: "右矢印" },
   ];
 
   // Handle key option change
   const handleKeyChange = (value: AcceptKeyOption) => {
     updateSetting("autocompleteAcceptKey", value);
-    new Notice(`Autocomplete accept key set to: ${value}`);
+    new Notice(`オートコンプリートの受け入れキーを ${value} に設定しました`);
   };
 
   // Reset to default
   const resetToDefault = () => {
     updateSetting("autocompleteAcceptKey", AUTOCOMPLETE_CONFIG.KEYBIND as AcceptKeyOption);
-    new Notice(`Autocomplete accept key reset to: ${AUTOCOMPLETE_CONFIG.KEYBIND}`);
+    new Notice(
+      `オートコンプリートの受け入れキーを ${AUTOCOMPLETE_CONFIG.KEYBIND} にリセットしました`
+    );
   };
 
   // Handle refresh word index
@@ -48,22 +50,24 @@ export const CopilotPlusSettings: React.FC = () => {
     if (isRefreshing) return;
 
     setIsRefreshing(true);
-    new Notice("Rebuilding word index...");
+    new Notice("単語インデックスを再構築しています...");
 
     try {
       const wordManager = WordCompletionManager.getInstance(app.vault);
       const result = await wordManager.rescan((progress) => {
         if (progress.processedFiles === progress.totalFiles) {
           new Notice(
-            `Word index complete! Found ${progress.foundWords} words from ${progress.processedFiles} files.`
+            `単語インデックスが完了しました！${progress.processedFiles}個のファイルから${progress.foundWords}個の単語が見つかりました。`
           );
         }
       });
 
-      new Notice(`Word index rebuilt successfully! ${result.wordCount} unique words indexed.`);
+      new Notice(
+        `単語インデックスが正常に再構築されました！${result.wordCount}個の一意の単語がインデックス化されました。`
+      );
     } catch (error) {
-      console.error("Failed to refresh word index:", error);
-      new Notice("Failed to refresh word index. Check console for details.");
+      console.error("単語インデックスの更新に失敗しました:", error);
+      new Notice("単語インデックスの更新に失敗しました。詳細はコンソールを確認してください。");
     } finally {
       setIsRefreshing(false);
     }
@@ -74,14 +78,14 @@ export const CopilotPlusSettings: React.FC = () => {
       <section className="tw-flex tw-flex-col tw-gap-4">
         <div className="tw-flex tw-items-center tw-py-4">
           <Badge variant="secondary" className="tw-text-accent">
-            Plus Required
+            Plusが必要です
           </Badge>
         </div>
         <div className="tw-flex tw-flex-col tw-gap-4">
           <SettingItem
             type="switch"
-            title="Include Current Note in Context Menu"
-            description="Automatically include the current note in the chat context menu by default when sending messages to the AI."
+            title="現在のノートをコンテキストメニューに含める"
+            description="AIにメッセージを送信する際、デフォルトで現在のノートをチャットのコンテキストメニューに自動的に含めます。"
             checked={settings.includeActiveNoteAsContext}
             onCheckedChange={(checked) => {
               updateSetting("includeActiveNoteAsContext", checked);
@@ -90,20 +94,20 @@ export const CopilotPlusSettings: React.FC = () => {
 
           <SettingItem
             type="switch"
-            title="Images in Markdown"
-            description="Pass embedded images in markdown to the AI along with the text. Only works with multimodal models."
+            title="Markdown内の画像"
+            description="Markdownに埋め込まれた画像をテキストと一緒にAIに渡します。多モーダルモデルでのみ機能します。"
             checked={settings.passMarkdownImages}
             onCheckedChange={(checked) => {
               updateSetting("passMarkdownImages", checked);
             }}
           />
 
-          <div className="tw-pt-4 tw-text-xl tw-font-semibold">Autonomous Agent</div>
+          <div className="tw-pt-4 tw-text-xl tw-font-semibold">自律エージェント</div>
 
           <SettingItem
             type="switch"
-            title="Enable Autonomous Agent"
-            description="Enable autonomous agent mode in Plus chat. The AI will reason step-by-step and decide which tools to use automatically, improving response quality for complex queries."
+            title="自律エージェントを有効にする"
+            description="Plusチャットで自律エージェントモードを有効にします。AIが段階的に推論し、使用するツールを自動的に決定するため、複雑なクエリに対する応答の品質が向上します。"
             checked={settings.enableAutonomousAgent}
             onCheckedChange={(checked) => {
               updateSetting("enableAutonomousAgent", checked);
@@ -116,15 +120,15 @@ export const CopilotPlusSettings: React.FC = () => {
             </>
           )}
 
-          <div className="tw-pt-4 tw-text-xl tw-font-semibold">Autocomplete</div>
+          <div className="tw-pt-4 tw-text-xl tw-font-semibold">オートコンプリート</div>
 
           <SettingItem
             type="switch"
-            title="Sentence Autocomplete"
+            title="文章のオートコンプリート"
             description={
               <div className="tw-flex tw-items-center tw-gap-1.5">
                 <span className="tw-leading-none">
-                  Enable AI-powered sentence autocomplete suggestions while typing
+                  入力中にAIによる文章のオートコンプリート候補を表示します
                 </span>
               </div>
             }
@@ -134,8 +138,8 @@ export const CopilotPlusSettings: React.FC = () => {
 
           <SettingItem
             type="switch"
-            title="Word Completion"
-            description="Suggest completions for partially typed words based on your vault's content. Requires at least 3 characters to trigger."
+            title="単語補完"
+            description="入力された単語の一部に基づいて、Vaultのコンテンツから補完候補を提案します。トリガーするには最低3文字必要です。"
             checked={settings.enableWordCompletion}
             onCheckedChange={(checked) => {
               updateSetting("enableWordCompletion", checked);
@@ -144,8 +148,8 @@ export const CopilotPlusSettings: React.FC = () => {
 
           <SettingItem
             type="custom"
-            title="Word Index Management"
-            description="Rebuild the word index to include new words from your vault. The index is automatically built when the plugin loads."
+            title="単語インデックスの管理"
+            description="Vaultから新しい単語を含めるために単語インデックスを再構築します。インデックスはプラグインの読み込み時に自動的に構築されます。"
           >
             <Button
               onClick={handleRefreshWordIndex}
@@ -153,17 +157,17 @@ export const CopilotPlusSettings: React.FC = () => {
               className="tw-flex tw-items-center tw-gap-2"
             >
               <RefreshCw className={cn("tw-size-4", isRefreshing && "tw-animate-spin")} />
-              {isRefreshing ? "Rebuilding..." : "Refresh Word Index"}
+              {isRefreshing ? "再構築中..." : "単語インデックスを更新"}
             </Button>
           </SettingItem>
 
           <SettingItem
             type="custom"
-            title="Autocomplete Accept Suggestion Key"
+            title="オートコンプリート候補の受け入れキー"
             description={
               <div className="tw-flex tw-items-center tw-gap-1.5">
                 <span className="tw-leading-none">
-                  The key used to accept autocomplete suggestions
+                  オートコンプリートの候補を受け入れるために使用するキー
                 </span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
@@ -172,8 +176,7 @@ export const CopilotPlusSettings: React.FC = () => {
                     </TooltipTrigger>
                     <TooltipContent className="tw-flex tw-max-w-96 tw-flex-col tw-gap-2">
                       <div className="tw-text-sm tw-text-muted">
-                        Select the key you want to use for accepting suggestions. Default is
-                        &quot;Tab&quot;.
+                        候補を受け入れるために使用するキーを選択します。デフォルトは「Tab」です。
                       </div>
                     </TooltipContent>
                   </Tooltip>
@@ -184,12 +187,12 @@ export const CopilotPlusSettings: React.FC = () => {
             <div className="tw-flex tw-items-center tw-gap-2">
               <Select value={currentShortcut} onValueChange={handleKeyChange}>
                 <SelectTrigger className="tw-w-[180px]">
-                  <SelectValue placeholder="Select key" />
+                  <SelectValue placeholder="キーを選択" />
                 </SelectTrigger>
                 <SelectContent>
                   {keyOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
-                      {option.label}
+                      {option.label === "Right Arrow" ? "右矢印" : option.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -197,7 +200,7 @@ export const CopilotPlusSettings: React.FC = () => {
 
               {currentShortcut && currentShortcut !== AUTOCOMPLETE_CONFIG.KEYBIND && (
                 <Button variant="ghost" onClick={resetToDefault} className="tw-h-8 tw-text-xs">
-                  Reset to Default
+                  デフォルトにリセット
                 </Button>
               )}
             </div>
@@ -205,8 +208,8 @@ export const CopilotPlusSettings: React.FC = () => {
 
           <SettingItem
             type="switch"
-            title="Allow Additional Context"
-            description="Allow the AI to access relevant notes to provide more relevant suggestions. When off, the AI can only see the current note context."
+            title="追加のコンテキストを許可"
+            description="AIが関連ノートにアクセスして、より関連性の高い候補を提供できるようにします。オフの場合、AIは現在のノートのコンテキストしか見ることができません。"
             checked={settings.allowAdditionalContext}
             onCheckedChange={(checked) => {
               updateSetting("allowAdditionalContext", checked);

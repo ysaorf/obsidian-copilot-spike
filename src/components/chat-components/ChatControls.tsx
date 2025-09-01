@@ -197,15 +197,15 @@ export function ChatControls({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost2" size="fit" className="tw-ml-1 tw-text-sm tw-text-muted">
-              {selectedChain === ChainType.LLM_CHAIN && "chat (free)"}
-              {selectedChain === ChainType.VAULT_QA_CHAIN && "vault QA (free)"}
+              {selectedChain === ChainType.LLM_CHAIN && "チャット (無料)"}
+              {selectedChain === ChainType.VAULT_QA_CHAIN && "Vault QA (無料)"}
               {selectedChain === ChainType.COPILOT_PLUS_CHAIN && (
                 <div className="tw-flex tw-items-center tw-gap-1">
                   <Sparkles className="tw-size-4" />
-                  copilot plus
+                  Copilot Plus
                 </div>
               )}
-              {selectedChain === ChainType.PROJECT_CHAIN && "projects (alpha)"}
+              {selectedChain === ChainType.PROJECT_CHAIN && "プロジェクト (アルファ)"}
               <ChevronDown className="tw-mt-0.5 tw-size-5" />
             </Button>
           </DropdownMenuTrigger>
@@ -215,14 +215,14 @@ export function ChatControls({
                 handleModeChange(ChainType.LLM_CHAIN);
               }}
             >
-              chat (free)
+              チャット (無料)
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => {
                 handleModeChange(ChainType.VAULT_QA_CHAIN);
               }}
             >
-              vault QA (free)
+              Vault QA (無料)
             </DropdownMenuItem>
             {isPlusUser ? (
               <DropdownMenuItem
@@ -232,7 +232,7 @@ export function ChatControls({
               >
                 <div className="tw-flex tw-items-center tw-gap-1">
                   <Sparkles className="tw-size-4" />
-                  copilot plus
+                  Copilot Plus
                 </div>
               </DropdownMenuItem>
             ) : (
@@ -242,7 +242,7 @@ export function ChatControls({
                   onCloseProject?.();
                 }}
               >
-                copilot plus
+                Copilot Plus
                 <SquareArrowOutUpRight className="tw-size-3" />
               </DropdownMenuItem>
             )}
@@ -255,7 +255,7 @@ export function ChatControls({
                 }}
               >
                 <LibraryBig className="tw-size-4" />
-                projects (alpha)
+                プロジェクト (アルファ)
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem
@@ -264,7 +264,7 @@ export function ChatControls({
                   onCloseProject?.();
                 }}
               >
-                copilot plus
+                Copilot Plus
                 <SquareArrowOutUpRight className="tw-size-3" />
               </DropdownMenuItem>
             )}
@@ -274,34 +274,39 @@ export function ChatControls({
       <div>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="ghost2" size="icon" title="New Chat" onClick={onNewChat}>
+            <Button variant="ghost2" size="icon" title="新規チャット" onClick={onNewChat}>
               <MessageCirclePlus className="tw-size-4" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>New Chat</TooltipContent>
+          <TooltipContent>新規チャット</TooltipContent>
         </Tooltip>
         {!settings.autosaveChat && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost2" size="icon" title="Save Chat as Note" onClick={onSaveAsNote}>
+              <Button
+                variant="ghost2"
+                size="icon"
+                title="チャットをノートとして保存"
+                onClick={onSaveAsNote}
+              >
                 <Download className="tw-size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Save Chat as Note</TooltipContent>
+            <TooltipContent>チャットをノートとして保存</TooltipContent>
           </Tooltip>
         )}
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="ghost2" size="icon" title="Chat History" onClick={onLoadHistory}>
+            <Button variant="ghost2" size="icon" title="チャット履歴" onClick={onLoadHistory}>
               <History className="tw-size-4" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Chat History</TooltipContent>
+          <TooltipContent>チャット履歴</TooltipContent>
         </Tooltip>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost2" size="icon" title="Advanced Settings">
+            <Button variant="ghost2" size="icon" title="詳細設定">
               <MoreHorizontal className="tw-size-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -315,7 +320,7 @@ export function ChatControls({
             >
               <div className="tw-flex tw-items-center tw-gap-2">
                 <Sparkles className="tw-size-4" />
-                Suggested Prompt
+                提案プロンプト
               </div>
               <SettingSwitch checked={settings.showSuggestedPrompts} />
             </DropdownMenuItem>
@@ -328,7 +333,7 @@ export function ChatControls({
             >
               <div className="tw-flex tw-items-center tw-gap-2">
                 <FileText className="tw-size-4" />
-                Relevant Note
+                関連ノート
               </div>
               <SettingSwitch checked={settings.showRelevantNotes} />
             </DropdownMenuItem>
@@ -339,14 +344,14 @@ export function ChatControls({
                   onSelect={() => reloadCurrentProject()}
                 >
                   <RefreshCw className="tw-size-4" />
-                  Reload Current Project
+                  現在のプロジェクトをリロード
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className="tw-flex tw-items-center tw-gap-2"
                   onSelect={() => forceRebuildCurrentProjectContext()}
                 >
                   <AlertTriangle className="tw-size-4" />
-                  Force Rebuild Context
+                  コンテキストを強制的に再構築
                 </DropdownMenuItem>
               </>
             ) : (
@@ -356,7 +361,7 @@ export function ChatControls({
                   onSelect={() => refreshVaultIndex()}
                 >
                   <RefreshCw className="tw-size-4" />
-                  Refresh Vault Index
+                  Vaultインデックスを更新
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className="tw-flex tw-items-center tw-gap-2"
@@ -364,14 +369,14 @@ export function ChatControls({
                     const modal = new ConfirmModal(
                       app,
                       () => forceReindexVault(),
-                      "This will delete and rebuild your entire vault index from scratch. This operation cannot be undone. Are you sure you want to proceed?",
-                      "Force Reindex Vault"
+                      "これにより、Vaultインデックス全体が削除され、最初から再構築されます。この操作は元に戻せません。続行してもよろしいですか？",
+                      "Vaultを強制的に再インデックス"
                     );
                     modal.open();
                   }}
                 >
                   <AlertTriangle className="tw-size-4" />
-                  Force Reindex Vault
+                  Vaultを強制的に再インデックス
                 </DropdownMenuItem>
               </>
             )}

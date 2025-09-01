@@ -15,7 +15,7 @@ export class SourcesModal extends Modal {
   onOpen() {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { text: "Sources" });
+    contentEl.createEl("h2", { text: "ソース" });
 
     // Display all sources sorted by score (already sorted from chain)
     this.createSourceList(contentEl, this.sources);
@@ -65,7 +65,7 @@ export class SourcesModal extends Modal {
       // Display with 4 decimals to match SearchCore logs and avoid apparent ties
       if (typeof source.score === "number") {
         itemContainer.appendChild(
-          document.createTextNode(` - Relevance score: ${source.score.toFixed(4)}`)
+          document.createTextNode(` - 関連度スコア: ${source.score.toFixed(4)}`)
         );
       }
 
@@ -105,19 +105,19 @@ export class SourcesModal extends Modal {
       const fields = new Set(explanation.lexicalMatches.map((m: any) => m.field));
       const queries = new Set(explanation.lexicalMatches.map((m: any) => m.query));
       details.push(
-        `Lexical: matched "${Array.from(queries).join('", "')}" in ${Array.from(fields).join(", ")}`
+        `レキシカル: ${Array.from(fields).join(", ")}内で「${Array.from(queries).join('", "')}」に一致`
       );
     }
 
     // Add semantic score
     if (explanation.semanticScore !== undefined && explanation.semanticScore > 0) {
-      details.push(`Semantic: ${(explanation.semanticScore * 100).toFixed(1)}% similarity`);
+      details.push(`セマンティック: ${(explanation.semanticScore * 100).toFixed(1)}% の類似度`);
     }
 
     // Add folder boost
     if (explanation.folderBoost) {
       details.push(
-        `Folder boost: ${explanation.folderBoost.boostFactor.toFixed(2)}x (${explanation.folderBoost.documentCount} docs in ${explanation.folderBoost.folder || "root"})`
+        `フォルダーブースト: ${explanation.folderBoost.boostFactor.toFixed(2)}x (${explanation.folderBoost.documentCount}ドキュメント in ${explanation.folderBoost.folder || "ルート"})`
       );
     }
 
@@ -125,28 +125,26 @@ export class SourcesModal extends Modal {
     if (explanation.graphConnections) {
       const gc = explanation.graphConnections;
       const connectionParts = [];
-      if (gc.backlinks > 0) connectionParts.push(`${gc.backlinks} backlinks`);
-      if (gc.coCitations > 0) connectionParts.push(`${gc.coCitations} co-citations`);
-      if (gc.sharedTags > 0) connectionParts.push(`${gc.sharedTags} shared tags`);
+      if (gc.backlinks > 0) connectionParts.push(`${gc.backlinks} バックリンク`);
+      if (gc.coCitations > 0) connectionParts.push(`${gc.coCitations} 共引用`);
+      if (gc.sharedTags > 0) connectionParts.push(`${gc.sharedTags} 共有タグ`);
 
       if (connectionParts.length > 0) {
-        details.push(
-          `Graph connections: ${gc.score.toFixed(1)} score (${connectionParts.join(", ")})`
-        );
+        details.push(`グラフ接続: ${gc.score.toFixed(1)}スコア (${connectionParts.join(", ")})`);
       }
     }
 
     // Add old graph boost (if still present for backwards compatibility)
     if (explanation.graphBoost && !explanation.graphConnections) {
       details.push(
-        `Graph boost: ${explanation.graphBoost.boostFactor.toFixed(2)}x (${explanation.graphBoost.connections} connections)`
+        `グラフブースト: ${explanation.graphBoost.boostFactor.toFixed(2)}x (${explanation.graphBoost.connections}接続)`
       );
     }
 
     // Add base vs final score if boosted
     if (explanation.baseScore !== explanation.finalScore) {
       details.push(
-        `Score: ${explanation.baseScore.toFixed(4)} → ${explanation.finalScore.toFixed(4)}`
+        `スコア: ${explanation.baseScore.toFixed(4)} → ${explanation.finalScore.toFixed(4)}`
       );
     }
 

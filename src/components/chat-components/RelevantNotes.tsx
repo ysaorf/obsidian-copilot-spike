@@ -165,7 +165,7 @@ function RelevantNote({
               <PlusCircle className="tw-size-4" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Add to Chat</TooltipContent>
+          <TooltipContent>チャットに追加</TooltipContent>
         </Tooltip>
       </div>
 
@@ -184,19 +184,19 @@ function RelevantNote({
         <div className="tw-flex tw-items-center tw-gap-4 tw-border-[0px] tw-border-t tw-border-solid tw-border-border tw-px-4 tw-py-2 tw-text-xs tw-text-muted">
           {note.metadata.similarityScore != null && (
             <div className="tw-flex tw-items-center tw-gap-1">
-              <span>Similarity: {(note.metadata.similarityScore * 100).toFixed(1)}%</span>
+              <span>類似度: {(note.metadata.similarityScore * 100).toFixed(1)}%</span>
             </div>
           )}
           {note.metadata.hasOutgoingLinks && (
             <div className="tw-flex tw-items-center tw-gap-1">
               <FileOutput className="tw-size-4" />
-              <span>Outgoing links</span>
+              <span>外部リンク</span>
             </div>
           )}
           {note.metadata.hasBacklinks && (
             <div className="tw-flex tw-items-center tw-gap-1">
               <FileInput className="tw-size-4" />
-              <span>Backlinks</span>
+              <span>バックリンク</span>
             </div>
           )}
         </div>
@@ -227,7 +227,7 @@ function RelevantNotePopover({
             onClick={onAddToChat}
             className="tw-inline-flex tw-items-center tw-gap-2 tw-border tw-border-solid tw-border-border !tw-bg-transparent !tw-shadow-none hover:!tw-bg-interactive-hover"
           >
-            Add to Chat <PlusCircle className="tw-size-4" />
+            チャットに追加 <PlusCircle className="tw-size-4" />
           </button>
           <button
             onClick={(e) => {
@@ -236,7 +236,7 @@ function RelevantNotePopover({
             }}
             className="tw-inline-flex tw-items-center tw-gap-2 tw-border tw-border-solid tw-border-border !tw-bg-transparent !tw-shadow-none hover:!tw-bg-interactive-hover"
           >
-            Navigate to Note <ArrowRight className="tw-size-4" />
+            ノートへ移動 <ArrowRight className="tw-size-4" />
           </button>
         </div>
       </PopoverContent>
@@ -273,7 +273,7 @@ export const RelevantNotes = memo(
       if (activeFile) {
         const VectorStoreManager = (await import("@/search/vectorStoreManager")).default;
         await VectorStoreManager.getInstance().reindexFile(activeFile);
-        new Notice(`Refreshed index for ${activeFile.basename}`);
+        new Notice(`${activeFile.basename}のインデックスを更新しました`);
         setRefresher(refresher + 1);
       }
     };
@@ -289,13 +289,13 @@ export const RelevantNotes = memo(
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
           <div className="tw-flex tw-items-center tw-justify-between tw-pb-2 tw-pl-1">
             <div className="tw-flex tw-flex-1 tw-items-center tw-gap-2">
-              <span className="tw-font-semibold tw-text-normal">Relevant Notes</span>
+              <span className="tw-font-semibold tw-text-normal">関連ノート</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info className="tw-size-4 tw-text-muted" />
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="tw-w-64">
-                  Relevance is a combination of semantic similarity and links.
+                  関連性は、意味的な類似性とリンクの組み合わせです。
                 </TooltipContent>
               </Tooltip>
 
@@ -304,7 +304,7 @@ export const RelevantNotes = memo(
                   <TooltipTrigger asChild>
                     <TriangleAlert className="tw-size-4 tw-text-warning" />
                   </TooltipTrigger>
-                  <TooltipContent side="bottom">Note has not been indexed</TooltipContent>
+                  <TooltipContent side="bottom">ノートはインデックスされていません</TooltipContent>
                 </Tooltip>
               )}
             </div>
@@ -315,7 +315,7 @@ export const RelevantNotes = memo(
                     <RefreshCcw className="tw-size-4" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom">Reindex Current Note</TooltipContent>
+                <TooltipContent side="bottom">現在のノートを再インデックス</TooltipContent>
               </Tooltip>
               {relevantNotes.length > 0 && (
                 <CollapsibleTrigger asChild>
@@ -334,8 +334,8 @@ export const RelevantNotes = memo(
             <div className="tw-flex tw-max-h-12 tw-flex-wrap tw-gap-x-2 tw-gap-y-1 tw-overflow-y-hidden tw-px-1">
               <span className="tw-text-xs tw-text-muted">
                 {!hasIndex
-                  ? "No index available. Click refresh to build index."
-                  : "No relevant notes found"}
+                  ? "インデックスがありません。更新をクリックしてインデックスを構築してください。"
+                  : "関連するノートは見つかりませんでした"}
               </span>
             </div>
           )}

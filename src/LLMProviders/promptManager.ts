@@ -55,10 +55,10 @@ export default class PromptManager {
   private initQAPrompt(): void {
     const qaTemplate = `{system_message}
 
-Answer the question with as detailed as possible based only on the following context:
+以下の文脈のみに基づいて、できるだけ詳細に質問に答えてください:
 {context}
 
-Question: {question}
+質問: {question}
 `;
 
     this.qaPrompt = ChatPromptTemplate.fromMessages([

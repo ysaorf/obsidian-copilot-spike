@@ -16,10 +16,10 @@ import React, { useState } from "react";
 import { ApiKeyDialog } from "./ApiKeyDialog";
 
 const ChainType2Label: Record<ChainType, string> = {
-  [ChainType.LLM_CHAIN]: "Chat",
-  [ChainType.VAULT_QA_CHAIN]: "Vault QA (Basic)",
+  [ChainType.LLM_CHAIN]: "チャット",
+  [ChainType.VAULT_QA_CHAIN]: "Vault QA (基本)",
   [ChainType.COPILOT_PLUS_CHAIN]: "Copilot Plus",
-  [ChainType.PROJECT_CHAIN]: "Projects (alpha)",
+  [ChainType.PROJECT_CHAIN]: "プロジェクト (アルファ)",
 };
 
 export const BasicSettings: React.FC = () => {
@@ -39,7 +39,7 @@ export const BasicSettings: React.FC = () => {
       const missingVars = requiredVars.filter((v) => !format.includes(v));
 
       if (missingVars.length > 0) {
-        new Notice(`Error: Missing required variables: ${missingVars.join(", ")}`, 4000);
+        new Notice(`エラー: 必須変数がありません: ${missingVars.join(", ")}`, 4000);
         return;
       }
 
@@ -51,7 +51,7 @@ export const BasicSettings: React.FC = () => {
         .replace(/\{\$topic}/g, "");
 
       if (illegalChars.test(formatWithoutVars)) {
-        new Notice(`Error: Format contains illegal characters (\\/:*?"<>|)`, 4000);
+        new Notice(`エラー: フォーマットに不正な文字が含まれています (\\/:*?"<>|)`, 4000);
         return;
       }
 
@@ -68,9 +68,9 @@ export const BasicSettings: React.FC = () => {
       // Save settings
       updateSetting("defaultConversationNoteName", format);
       setConversationNoteName(format);
-      new Notice(`Format applied successfully! Example: ${customFileName}`, 4000);
+      new Notice(`フォーマットが正常に適用されました！例: ${customFileName}`, 4000);
     } catch (error) {
-      new Notice(`Error applying format: ${error.message}`, 4000);
+      new Notice(`フォーマットの適用中にエラーが発生しました: ${error.message}`, 4000);
     } finally {
       setIsChecking(false);
     }
@@ -92,18 +92,16 @@ export const BasicSettings: React.FC = () => {
 
       {/* General Section */}
       <section>
-        <div className="tw-mb-3 tw-text-xl tw-font-bold">General</div>
+        <div className="tw-mb-3 tw-text-xl tw-font-bold">一般</div>
         <div className="tw-space-y-4">
           <div className="tw-space-y-4">
             {/* API Key Section */}
             <SettingItem
               type="custom"
-              title="API Keys"
+              title="APIキー"
               description={
                 <div className="tw-flex tw-items-center tw-gap-1.5">
-                  <span className="tw-leading-none">
-                    Configure API keys for different AI providers
-                  </span>
+                  <span className="tw-leading-none">各種AIプロバイダーのAPIキーを設定します</span>
                   <TooltipProvider delayDuration={0}>
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -111,11 +109,10 @@ export const BasicSettings: React.FC = () => {
                       </TooltipTrigger>
                       <TooltipContent className="tw-flex tw-max-w-96 tw-flex-col tw-gap-2 tw-py-4">
                         <div className="tw-text-sm tw-font-medium tw-text-accent">
-                          API key required for chat and QA features
+                          チャットとQA機能にはAPIキーが必要です
                         </div>
                         <div className="tw-text-xs tw-text-muted">
-                          To enable chat and QA functionality, please provide an API key from your
-                          selected provider.
+                          チャットとQA機能を有効にするには、選択したプロバイダーのAPIキーを提供してください。
                         </div>
                       </TooltipContent>
                     </Tooltip>
@@ -130,17 +127,17 @@ export const BasicSettings: React.FC = () => {
                 variant="secondary"
                 className="tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 sm:tw-w-auto sm:tw-justify-start"
               >
-                Set Keys
+                キーを設定
                 <Key className="tw-size-4" />
               </Button>
             </SettingItem>
           </div>
           <SettingItem
             type="select"
-            title="Default Chat Model"
+            title="デフォルトのチャットモデル"
             description={
               <div className="tw-flex tw-items-center tw-gap-1.5">
-                <span className="tw-leading-none">Select the Chat model to use</span>
+                <span className="tw-leading-none">使用するチャットモデルを選択します</span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -148,11 +145,11 @@ export const BasicSettings: React.FC = () => {
                     </TooltipTrigger>
                     <TooltipContent className="tw-flex tw-max-w-96 tw-flex-col tw-gap-2 tw-py-4">
                       <div className="tw-text-sm tw-font-medium tw-text-accent">
-                        Default model is OpenRouter Gemini 2.5 Flash
+                        デフォルトモデルはOpenRouter Gemini 2.5 Flashです
                       </div>
                       <div className="tw-text-xs tw-text-muted">
-                        Set your OpenRouter API key in &apos;API keys&apos; to use this model, or
-                        select a different model from another provider.
+                        このモデルを使用するには、「APIキー」でOpenRouter
+                        APIキーを設定するか、別のプロバイダーから異なるモデルを選択してください。
                       </div>
                     </TooltipContent>
                   </Tooltip>
@@ -176,18 +173,18 @@ export const BasicSettings: React.FC = () => {
             options={
               defaultModelActivated
                 ? enableActivatedModels
-                : [{ label: "Select Model", value: "Select Model" }, ...enableActivatedModels]
+                : [{ label: "モデルを選択", value: "Select Model" }, ...enableActivatedModels]
             }
-            placeholder="Model"
+            placeholder="モデル"
           />
 
           {/* Basic Configuration Group */}
           <SettingItem
             type="select"
-            title="Default Mode"
+            title="デフォルトモード"
             description={
               <div className="tw-flex tw-items-center tw-gap-1.5">
-                <span className="tw-leading-none">Select the default chat mode</span>
+                <span className="tw-leading-none">デフォルトのチャットモードを選択します</span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -196,17 +193,18 @@ export const BasicSettings: React.FC = () => {
                     <TooltipContent className="tw-flex tw-max-w-96 tw-flex-col tw-gap-2">
                       <ul className="tw-pl-4 tw-text-sm tw-text-muted">
                         <li>
-                          <strong>Chat:</strong> Regular chat mode for general conversations and
-                          tasks. <i>Free to use with your own API key.</i>
+                          <strong>チャット:</strong>{" "}
+                          一般的な会話やタスクのための通常のチャットモードです。
+                          <i>ご自身のAPIキーで無料で使用できます。</i>
                         </li>
                         <li>
-                          <strong>Vault QA (Basic):</strong> Ask questions about your vault content
-                          with semantic search. <i>Free to use with your own API key.</i>
+                          <strong>Vault QA (基本):</strong>{" "}
+                          セマンティック検索を使用して、Vaultのコンテンツに関する質問をします。
+                          <i>ご自身のAPIキーで無料で使用できます。</i>
                         </li>
                         <li>
-                          <strong>Copilot Plus:</strong> Covers all features of the 2 free modes,
-                          plus advanced paid features including chat context menu, advanced search,
-                          AI agents, and more. Check out{" "}
+                          <strong>Copilot Plus:</strong>{" "}
+                          2つの無料モードのすべての機能に加えて、チャットコンテキストメニュー、高度な検索、AIエージェントなどの高度な有料機能も利用できます。詳細は{" "}
                           <a
                             href={createPlusPageUrl(PLUS_UTM_MEDIUMS.MODE_SELECT_TOOLTIP)}
                             target="_blank"
@@ -215,7 +213,7 @@ export const BasicSettings: React.FC = () => {
                           >
                             obsidiancopilot.com
                           </a>{" "}
-                          for more details.
+                          をご確認ください。
                         </li>
                       </ul>
                     </TooltipContent>
@@ -233,20 +231,20 @@ export const BasicSettings: React.FC = () => {
 
           <SettingItem
             type="select"
-            title="Open Plugin In"
-            description="Choose where to open the plugin"
+            title="プラグインを開く場所"
+            description="プラグインを開く場所を選択します"
             value={settings.defaultOpenArea}
             onChange={(value) => updateSetting("defaultOpenArea", value as DEFAULT_OPEN_AREA)}
             options={[
-              { label: "Sidebar View", value: DEFAULT_OPEN_AREA.VIEW },
-              { label: "Editor", value: DEFAULT_OPEN_AREA.EDITOR },
+              { label: "サイドバービュー", value: DEFAULT_OPEN_AREA.VIEW },
+              { label: "エディター", value: DEFAULT_OPEN_AREA.EDITOR },
             ]}
           />
 
           <SettingItem
             type="text"
-            title="Default Conversation Folder Name"
-            description="The default folder name where chat conversations will be saved. Default is 'copilot-conversations'"
+            title="デフォルトの会話フォルダー名"
+            description="チャットの会話が保存されるデフォルトのフォルダー名です。デフォルトは「copilot-conversations」です。"
             value={settings.defaultSaveFolder}
             onChange={(value) => updateSetting("defaultSaveFolder", value)}
             placeholder="copilot-conversations"
@@ -254,8 +252,8 @@ export const BasicSettings: React.FC = () => {
 
           <SettingItem
             type="text"
-            title="Default Conversation Tag"
-            description="The default tag to be used when saving a conversation. Default is 'ai-conversations'"
+            title="デフォルトの会話タグ"
+            description="会話を保存する際に使用されるデフォルトのタグです。デフォルトは「ai-conversations」です。"
             value={settings.defaultConversationTag}
             onChange={(value) => updateSetting("defaultConversationTag", value)}
             placeholder="ai-conversations"
@@ -263,11 +261,11 @@ export const BasicSettings: React.FC = () => {
 
           <SettingItem
             type="custom"
-            title="Conversation Filename Template"
+            title="会話のファイル名テンプレート"
             description={
               <div className="tw-flex tw-items-start tw-gap-1.5 ">
                 <span className="tw-leading-none">
-                  Customize the format of saved conversation note names.
+                  保存される会話ノート名のフォーマットをカスタマイズします。
                 </span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
@@ -276,25 +274,25 @@ export const BasicSettings: React.FC = () => {
                     </TooltipTrigger>
                     <TooltipContent className="tw-flex tw-max-w-96 tw-flex-col tw-gap-2 tw-py-4">
                       <div className="tw-text-sm tw-font-medium tw-text-accent">
-                        Note: All the following variables must be included in the template.
+                        注意：以下の変数はすべてテンプレートに含める必要があります。
                       </div>
                       <div>
                         <div className="tw-text-sm tw-font-medium tw-text-muted">
-                          Available variables:
+                          利用可能な変数:
                         </div>
                         <ul className="tw-pl-4 tw-text-sm tw-text-muted">
                           <li>
-                            <strong>{"{$date}"}</strong>: Date in YYYYMMDD format
+                            <strong>{"{$date}"}</strong>: YYYYMMDD形式の日付
                           </li>
                           <li>
-                            <strong>{"{$time}"}</strong>: Time in HHMMSS format
+                            <strong>{"{$time}"}</strong>: HHMMSS形式の時刻
                           </li>
                           <li>
-                            <strong>{"{$topic}"}</strong>: Chat conversation topic
+                            <strong>{"{$topic}"}</strong>: チャットの会話トピック
                           </li>
                         </ul>
                         <i className="tw-mt-2 tw-text-sm tw-text-muted">
-                          Example: {"{$date}_{$time}__{$topic}"} →
+                          例: {"{$date}_{$time}__{$topic}"} →
                           20250114_153232__polish_this_article_[[Readme]]
                         </i>
                       </div>
@@ -325,10 +323,10 @@ export const BasicSettings: React.FC = () => {
                 {isChecking ? (
                   <>
                     <Loader2 className="tw-mr-2 tw-size-4 tw-animate-spin" />
-                    Apply
+                    適用
                   </>
                 ) : (
-                  "Apply"
+                  "適用"
                 )}
               </Button>
             </div>
@@ -337,24 +335,24 @@ export const BasicSettings: React.FC = () => {
           {/* Feature Toggle Group */}
           <SettingItem
             type="switch"
-            title="Autosave Chat"
-            description="Automatically saves the chat after every user message and AI response."
+            title="チャットを自動保存"
+            description="ユーザーメッセージとAIの応答のたびにチャットを自動的に保存します。"
             checked={settings.autosaveChat}
             onCheckedChange={(checked) => updateSetting("autosaveChat", checked)}
           />
 
           <SettingItem
             type="switch"
-            title="Suggested Prompts"
-            description="Show suggested prompts in the chat view"
+            title="提案プロンプト"
+            description="チャットビューに提案プロンプトを表示します"
             checked={settings.showSuggestedPrompts}
             onCheckedChange={(checked) => updateSetting("showSuggestedPrompts", checked)}
           />
 
           <SettingItem
             type="switch"
-            title="Relevant Notes"
-            description="Show relevant notes in the chat view"
+            title="関連ノート"
+            description="チャットビューに関連ノートを表示します"
             checked={settings.showRelevantNotes}
             onCheckedChange={(checked) => updateSetting("showRelevantNotes", checked)}
           />

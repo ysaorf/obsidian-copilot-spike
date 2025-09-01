@@ -1,9 +1,9 @@
 {
   "id": "copilot",
-  "name": "Copilot",
+  "name": "Copilot (日本語版)",
   "version": "3.0.2",
   "minAppVersion": "0.15.0",
-  "description": "Your AI Copilot: Chat with Your Second Brain, Learn Faster, Work Smarter.",
+  "description": "あなたのAIコパイロット：第二の脳とチャットし、より速く学び、より賢く働く。",
   "author": "Logan Yang",
   "authorUrl": "https://twitter.com/logancyang",
   "fundingUrl": {

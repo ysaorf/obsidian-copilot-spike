@@ -11,18 +11,18 @@ export const AdvancedSettings: React.FC = () => {
       <section>
         <SettingItem
           type="textarea"
-          title="User System Prompt"
-          description="Customize the system prompt for all messages, may result in unexpected behavior!"
+          title="ユーザーシステムプロンプト"
+          description="すべてのメッセージのシステムプロンプトをカスタマイズします。予期しない動作を引き起こす可能性があります！"
           value={settings.userSystemPrompt}
           onChange={(value) => updateSetting("userSystemPrompt", value)}
-          placeholder="Enter your system prompt here..."
+          placeholder="ここにシステムプロンプトを入力してください..."
         />
 
         <div className="tw-space-y-4">
           <SettingItem
             type="switch"
-            title="Enable Encryption"
-            description="Enable encryption for the API keys."
+            title="暗号化を有効にする"
+            description="APIキーの暗号化を有効にします。"
             checked={settings.enableEncryption}
             onCheckedChange={(checked) => {
               updateSetting("enableEncryption", checked);
@@ -31,8 +31,8 @@ export const AdvancedSettings: React.FC = () => {
 
           <SettingItem
             type="switch"
-            title="Debug Mode"
-            description="Debug mode will log some debug message to the console."
+            title="デバッグモード"
+            description="デバッグモードでは、いくつかのデバッグメッセージがコンソールに記録されます。"
             checked={settings.debug}
             onCheckedChange={(checked) => {
               updateSetting("debug", checked);

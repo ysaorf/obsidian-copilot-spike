@@ -29,7 +29,7 @@ export const ModelSettings: React.FC = () => {
         "displayName",
         "dimensions",
       ]),
-      name: `${model.name} (copy)`,
+      name: `${model.name} (コピー)`,
     };
 
     const settingField: keyof CopilotSettings = isEmbeddingModel
@@ -83,7 +83,7 @@ export const ModelSettings: React.FC = () => {
       updatedModels[modelIndex] = updatedModel;
       updateSetting(settingField, updatedModels);
     } else {
-      new Notice("Could not find model to update");
+      new Notice("更新するモデルが見つかりませんでした");
       logError("Could not find model to update:", originalModel);
     }
   };
@@ -120,7 +120,7 @@ export const ModelSettings: React.FC = () => {
 
     // Update the settings
     updateSetting("activeModels", updatedModels);
-    new Notice("Chat models refreshed successfully");
+    new Notice("チャットモデルが正常に更新されました");
   };
 
   const handleRefreshEmbeddingModels = () => {
@@ -132,7 +132,7 @@ export const ModelSettings: React.FC = () => {
 
     // Update the settings
     updateSetting("activeEmbeddingModels", updatedModels);
-    new Notice("Embedding models refreshed successfully");
+    new Notice("埋め込みモデルが正常に更新されました");
   };
 
   const handleEditModel = (model: CustomModel, isEmbeddingModel: boolean = false) => {
@@ -143,7 +143,7 @@ export const ModelSettings: React.FC = () => {
   return (
     <div className="tw-space-y-4">
       <section>
-        <div className="tw-mb-3 tw-text-xl tw-font-bold">Chat Models</div>
+        <div className="tw-mb-3 tw-text-xl tw-font-bold">チャットモデル</div>
         <ModelTable
           models={settings.activeModels}
           onEdit={(model) => handleEditModel(model)}
@@ -153,7 +153,7 @@ export const ModelSettings: React.FC = () => {
           onUpdateModel={handleTableUpdate}
           onReorderModels={(newModels) => handleModelReorder(newModels)}
           onRefresh={handleRefreshChatModels}
-          title="Chat Model"
+          title="チャットモデル"
         />
 
         {/* model add dialog */}
@@ -172,8 +172,8 @@ export const ModelSettings: React.FC = () => {
         <div className="tw-space-y-4">
           <SettingItem
             type="slider"
-            title="Conversation turns in context"
-            description="The number of previous conversation turns to include in the context. Default is 15 turns, i.e. 30 messages."
+            title="コンテキスト内の会話ターン数"
+            description="コンテキストに含める前の会話のターン数。デフォルトは15ターン（30メッセージ）です。"
             value={settings.contextTurns}
             onChange={(value) => updateSetting("contextTurns", value)}
             min={1}
@@ -184,7 +184,7 @@ export const ModelSettings: React.FC = () => {
       </section>
 
       <section>
-        <div className="tw-mb-3 tw-text-xl tw-font-bold">Embedding Models</div>
+        <div className="tw-mb-3 tw-text-xl tw-font-bold">埋め込みモデル</div>
         <ModelTable
           models={settings.activeEmbeddingModels}
           onEdit={(model) => handleEditModel(model, true)}
@@ -194,7 +194,7 @@ export const ModelSettings: React.FC = () => {
           onUpdateModel={handleEmbeddingModelUpdate}
           onReorderModels={(newModels) => handleModelReorder(newModels, true)}
           onRefresh={handleRefreshEmbeddingModels}
-          title="Embedding Model"
+          title="埋め込みモデル"
         />
 
         {/* Embedding model add dialog */}

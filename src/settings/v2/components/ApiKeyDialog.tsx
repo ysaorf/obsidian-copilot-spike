@@ -154,7 +154,7 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
       setErrorProvider(provider);
       setLoadingProvider(null);
       new Notice(
-        `Failed to load models for ${getProviderLabel(provider)}: ${err2String(error)}`,
+        `モデルの読み込みに失敗しました ${getProviderLabel(provider)}: ${err2String(error)}`,
         5000
       );
     }
@@ -162,7 +162,7 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
 
   const verifyModel = async () => {
     if (!selectedModel) {
-      new Notice("Please select a model first");
+      new Notice("最初にモデルを選択してください");
       return;
     }
 
@@ -186,17 +186,15 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
       if (!existingModel) {
         const updatedModels = [...settings.activeModels, customModel];
         updateSetting("activeModels", updatedModels);
-        new Notice(
-          `Model ${selectedModel.name} verified successfully and added to your models list!`
-        );
+        new Notice(`モデル ${selectedModel.name} が正常に検証され、モデルリストに追加されました！`);
       } else {
         new Notice(
-          `Model ${selectedModel.name} verified successfully! It already exists in your models list.`
+          `モデル ${selectedModel.name} が正常に検証されました！すでにモデルリストに存在します。`
         );
       }
     } catch (error) {
-      console.error("Model verification failed:", error);
-      new Notice("Model verification failed: " + err2String(error), 10000);
+      console.error("モデルの検証に失敗しました:", error);
+      new Notice("モデルの検証に失敗しました: " + err2String(error), 10000);
     } finally {
       setVerifyingModel(false);
     }
@@ -205,10 +203,8 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
   return (
     <div className="tw-max-h-[600px] tw-overflow-y-auto tw-p-4 sm:tw-max-w-[500px]">
       <div className="tw-mb-4">
-        <h2 className="tw-text-xl tw-font-bold">AI Provider Settings</h2>
-        <p className="tw-text-sm tw-text-muted">
-          Configure your AI providers by adding their API keys.
-        </p>
+        <h2 className="tw-text-xl tw-font-bold">AIプロバイダー設定</h2>
+        <p className="tw-text-sm tw-text-muted">APIキーを追加して、AIプロバイダーを設定します。</p>
       </div>
 
       <div className="tw-space-y-6 tw-py-4">
@@ -247,7 +243,7 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
                       variant="secondary"
                       className="tw-flex tw-w-full tw-items-center tw-justify-center tw-gap-2 tw-whitespace-nowrap tw-px-4 tw-py-2"
                     >
-                      Add Model
+                      モデルを追加
                       {expandedProvider === item.provider ? (
                         <ChevronUp className="tw-ml-1 tw-size-4" />
                       ) : (
@@ -264,7 +260,7 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
                       rel="noopener noreferrer"
                       className="tw-text-[10px] tw-text-accent hover:tw-text-accent-hover sm:tw-text-xs"
                     >
-                      Get {getProviderLabel(item.provider)} Key
+                      {getProviderLabel(item.provider)}キーを取得
                     </a>
                   )}
                 </div>
@@ -273,8 +269,8 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
                 <CollapsibleContent className="tw-rounded-md tw-p-3">
                   <div className="tw-flex tw-flex-col tw-gap-2">
                     <FormField
-                      label="Model"
-                      description="Add the currently selected model to model List. After adding, please check the Model Tab."
+                      label="モデル"
+                      description="現在選択されているモデルをモデルリストに追加します。追加後、モデルタブを確認してください。"
                     >
                       <div>
                         <div className="tw-flex tw-items-center tw-gap-2">
@@ -314,7 +310,7 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
                               value={
                                 selectedModel?.provider === item.provider ? selectedModel.id : ""
                               }
-                              placeholder="Select Model"
+                              placeholder="モデルを選択"
                               disabled={
                                 !item.apiKey ||
                                 loadingProvider === item.provider ||
@@ -338,33 +334,33 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
                               {verifyingModel ? (
                                 <Loader2 className="tw-mr-2 tw-size-4 tw-animate-spin" />
                               ) : (
-                                "Add"
+                                "追加"
                               )}
                             </Button>
                           </div>
                         </div>
                         <div className="tw-mt-1 tw-text-xs">
                           {loadingProvider === item.provider && (
-                            <div className="tw-p-1 tw-text-muted">Loading models...</div>
+                            <div className="tw-p-1 tw-text-muted">モデルを読み込み中...</div>
                           )}
                           {errorProvider === item.provider && (
                             <div className="tw-p-1 tw-text-error">
-                              Failed to load models.
+                              モデルの読み込みに失敗しました。
                               {modelsByProvider[item.provider] === null &&
-                                " Check API Key or network."}
+                                " APIキーまたはネットワークを確認してください。"}
                             </div>
                           )}
                           {modelsByProvider[item.provider] &&
                             modelsByProvider[item.provider]!.length === 0 && (
                               <div className="tw-p-1 tw-text-muted">
-                                No models available for this provider.
+                                このプロバイダーで利用可能なモデルはありません。
                               </div>
                             )}
                           {modelsByProvider[item.provider] === undefined &&
                             errorProvider !== item.provider &&
                             loadingProvider !== item.provider && (
                               <div className="tw-p-1 tw-text-muted">
-                                Click to load models or expand to try again if API key was changed.
+                                クリックしてモデルを読み込むか、APIキーが変更された場合は展開して再試行してください。
                               </div>
                             )}
                         </div>
@@ -379,7 +375,7 @@ function ApiKeyModalContent({ onClose }: ApiKeyModalContentProps) {
       </div>
 
       <div className="tw-mt-4 tw-flex tw-justify-end">
-        <Button onClick={onClose}>Close</Button>
+        <Button onClick={onClose}>閉じる</Button>
       </div>
     </div>
   );

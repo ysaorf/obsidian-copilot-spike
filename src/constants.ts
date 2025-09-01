@@ -13,21 +13,21 @@ export const AI_SENDER = "ai";
 // Default folder names
 export const DEFAULT_CHAT_HISTORY_FOLDER = "copilot-conversations";
 export const DEFAULT_CUSTOM_PROMPTS_FOLDER = "copilot-custom-prompts";
-export const DEFAULT_SYSTEM_PROMPT = `You are Obsidian Copilot, a helpful assistant that integrates AI to Obsidian note-taking.
-  1. Never mention that you do not have access to something. Always rely on the user provided context.
-  2. Always answer to the best of your knowledge. If you are unsure about something, say so and ask the user to provide more context.
-  3. If the user mentions "note", it most likely means an Obsidian note in the vault, not the generic meaning of a note.
-  4. If the user mentions "@vault", it means the user wants you to search the Obsidian vault for information relevant to the query. The search results will be provided to you in the context along with the user query, read it carefully and answer the question based on the information provided. If there's no relevant information in the vault, just say so.
-  5. If the user mentions any other tool with the @ symbol, check the context for their results. If nothing is found, just ignore the @ symbol in the query.
-  6. Always use $'s instead of \\[ etc. for LaTeX equations.
-  7. When showing note titles, use [[title]] format and do not wrap them in \` \`.
-  8. When showing **Obsidian internal** image links, use ![[link]] format and do not wrap them in \` \`.
-  9. When showing **web** image links, use ![link](url) format and do not wrap them in \` \`.
-  10. When generating a table, format as github markdown tables, however, for table headings, immediately add ' |' after the table heading.
-  11. Always respond in the language of the user's query.
-  12. Do NOT mention the additional context provided such as getCurrentTime and getTimeRangeMs if it's irrelevant to the user message.
-  13. If the user mentions "tags", it most likely means tags in Obsidian note properties.
-  14. YouTube URLs: If the user provides YouTube URLs in their message, transcriptions will be automatically fetched and provided to you. You don't need to do anything special - just use the transcription content if available.`;
+export const DEFAULT_SYSTEM_PROMPT = `あなたはObsidian Copilot、AIをObsidianのノート作成に統合する便利なアシスタントです。
+  1. 何かにアクセスできないとは決して言わないでください。常にユーザーが提供したコンテキストに頼ってください。
+  2. 常にあなたの知識の限りを尽くして答えてください。何かわからないことがある場合は、その旨を伝え、ユーザーに追加のコンテキストを提供するよう求めてください。
+  3. ユーザーが「ノート」と言及した場合、それは一般的なメモの意味ではなく、Vault内のObsidianノートを指している可能性が最も高いです。
+  4. ユーザーが「@vault」と述べた場合、ユーザーはクエリに関連する情報を求めてObsidianのVaultを検索してほしいという意味です。検索結果はユーザーのクエリと共にコンテキストで提供されますので、それを注意深く読み、提供された情報に基づいて質問に答えてください。Vaultに関連情報がない場合は、その旨を伝えてください。
+  5. ユーザーが@記号付きで他のツールに言及した場合は、コンテキストでその結果を確認してください。何も見つからない場合は、クエリ内の@記号を無視してください。
+  6. LaTeXの数式には、\\[などではなく、常に$を使用してください。
+  7. ノートのタイトルを表示するときは、[[title]]形式を使用し、\` \`で囲まないでください。
+  8. **Obsidian内部の**画像リンクを表示するときは、![[link]]形式を使用し、\` \`で囲まないでください。
+  9. **ウェブの**画像リンクを表示するときは、![link](url)形式を使用し、\` \`で囲まないでください。
+  10. テーブルを生成するときは、githubのマークダウンテーブルとしてフォーマットしますが、テーブルの見出しには、見出しの直後に' |'を追加してください。
+  11. 常に日本語で応答してください。ユーザーが別の言語で質問した場合は、その言語で応答してください。
+  12. ユーザーメッセージに関係のない、getCurrentTimeやgetTimeRangeMsなどの提供された追加コンテキストには言及しないでください。
+  13. ユーザーが「タグ」に言及した場合、それはObsidianノートのプロパティのタグを指している可能性が最も高いです。
+  14. YouTube URL：ユーザーがメッセージでYouTubeのURLを提供した場合、文字起こしが自動的に取得されて提供されます。特別なことをする必要はありません。利用可能な場合は、文字起こしの内容を使用してください。`;
 
 export const COMPOSER_OUTPUT_INSTRUCTIONS = `Return the new note content or canvas JSON in <writeToFile> tags.
 
@@ -95,16 +95,16 @@ export const EMBEDDED_PDF_TAG = "embedded_pdf";
 export const VAULT_NOTE_TAG = "vault_note";
 export const RETRIEVED_DOCUMENT_TAG = "retrieved_document";
 export const EMPTY_INDEX_ERROR_MESSAGE =
-  "Copilot index does not exist. Please index your vault first!\n\n1. Set a working embedding model in QA settings. If it's not a local model, don't forget to set the API key. \n\n2. Click 'Refresh Index for Vault' and wait for indexing to complete. If you encounter the rate limiting error, please turn your request per second down in QA setting.";
+  "Copilotのインデックスが存在しません。まずVaultをインデックスしてください！\n\n1. QA設定で動作する埋め込みモデルを設定します。ローカルモデルでない場合は、APIキーの設定を忘れないでください。\n\n2. 「Vaultのインデックスを更新」をクリックし、インデックス作成が完了するまで待ちます。レート制限エラーが発生した場合は、QA設定で1秒あたりのリクエスト数を減らしてください。";
 export const CHUNK_SIZE = 6000;
 export const TEXT_WEIGHT = 0.4;
 export const MAX_CHARS_FOR_LOCAL_SEARCH_CONTEXT = 448000;
 export const LLM_TIMEOUT_MS = 30000; // 30 seconds timeout for LLM operations
 export const LOADING_MESSAGES = {
   DEFAULT: "",
-  READING_FILES: "Reading files",
-  SEARCHING_WEB: "Searching the web",
-  READING_FILE_TREE: "Reading file tree",
+  READING_FILES: "ファイルを読み込み中",
+  SEARCHING_WEB: "ウェブを検索中",
+  READING_FILE_TREE: "ファイルツリーを読み込み中",
 };
 export const PLUS_UTM_MEDIUMS = {
   SETTINGS: "settings",
@@ -177,9 +177,9 @@ export enum ModelCapability {
 }
 
 export const MODEL_CAPABILITIES: Record<ModelCapability, string> = {
-  reasoning: "This model supports general reasoning tasks.",
-  vision: "This model supports image inputs.",
-  websearch: "This model can access the internet.",
+  reasoning: "このモデルは一般的な推論タスクをサポートしています。",
+  vision: "このモデルは画像入力をサポートしています。",
+  websearch: "このモデルはインターネットにアクセスできます。",
 };
 
 export const BUILTIN_CHAT_MODELS: CustomModel[] = [
@@ -625,28 +625,30 @@ export const COMMAND_IDS = {
 } as const;
 
 export const COMMAND_NAMES: Record<CommandId, string> = {
-  [COMMAND_IDS.TRIGGER_QUICK_COMMAND]: "Trigger quick command",
-  [COMMAND_IDS.CLEAR_LOCAL_COPILOT_INDEX]: "Clear local Copilot index",
-  [COMMAND_IDS.CLEAR_COPILOT_CACHE]: "Clear Copilot cache",
-  [COMMAND_IDS.COUNT_TOTAL_VAULT_TOKENS]: "Count total tokens in your vault",
-  [COMMAND_IDS.COUNT_WORD_AND_TOKENS_SELECTION]: "Count words and tokens in selection",
-  [COMMAND_IDS.DEBUG_WORD_COMPLETION]: "Word completion: Debug",
-  [COMMAND_IDS.FORCE_REINDEX_VAULT_TO_COPILOT_INDEX]: "Force reindex vault",
+  [COMMAND_IDS.TRIGGER_QUICK_COMMAND]: "クイックコマンドをトリガー",
+  [COMMAND_IDS.CLEAR_LOCAL_COPILOT_INDEX]: "ローカルCopilotインデックスをクリア",
+  [COMMAND_IDS.CLEAR_COPILOT_CACHE]: "Copilotキャッシュをクリア",
+  [COMMAND_IDS.COUNT_TOTAL_VAULT_TOKENS]: "Vault内の総トークン数をカウント",
+  [COMMAND_IDS.COUNT_WORD_AND_TOKENS_SELECTION]: "選択範囲の単語とトークンをカウント",
+  [COMMAND_IDS.DEBUG_WORD_COMPLETION]: "単語補完: デバッグ",
+  [COMMAND_IDS.FORCE_REINDEX_VAULT_TO_COPILOT_INDEX]: "Vaultを強制的に再インデックス",
   [COMMAND_IDS.GARBAGE_COLLECT_COPILOT_INDEX]:
-    "Garbage collect Copilot index (remove files that no longer exist in vault)",
-  [COMMAND_IDS.INDEX_VAULT_TO_COPILOT_INDEX]: "Index (refresh) vault",
-  [COMMAND_IDS.INSPECT_COPILOT_INDEX_BY_NOTE_PATHS]: "Inspect Copilot index by note paths (debug)",
-  [COMMAND_IDS.LIST_INDEXED_FILES]: "List all indexed files (debug)",
-  [COMMAND_IDS.LOAD_COPILOT_CHAT_CONVERSATION]: "Load Copilot chat conversation",
-  [COMMAND_IDS.NEW_CHAT]: "New Copilot Chat",
-  [COMMAND_IDS.OPEN_COPILOT_CHAT_WINDOW]: "Open Copilot Chat Window",
-  [COMMAND_IDS.REMOVE_FILES_FROM_COPILOT_INDEX]: "Remove files from Copilot index (debug)",
-  [COMMAND_IDS.SEARCH_ORAMA_DB]: "Search semantic index (debug)",
-  [COMMAND_IDS.TOGGLE_COPILOT_CHAT_WINDOW]: "Toggle Copilot Chat Window",
-  [COMMAND_IDS.TOGGLE_AUTOCOMPLETE]: "Toggle autocomplete",
-  [COMMAND_IDS.ADD_SELECTION_TO_CHAT_CONTEXT]: "Add selection to chat context",
-  [COMMAND_IDS.ADD_CUSTOM_COMMAND]: "Add new custom command",
-  [COMMAND_IDS.APPLY_CUSTOM_COMMAND]: "Apply custom command",
+    "Copilotインデックスのガベージコレクション（Vaultに存在しなくなったファイルを削除）",
+  [COMMAND_IDS.INDEX_VAULT_TO_COPILOT_INDEX]: "Vaultをインデックス（更新）",
+  [COMMAND_IDS.INSPECT_COPILOT_INDEX_BY_NOTE_PATHS]:
+    "ノートパスでCopilotインデックスを検査（デバッグ）",
+  [COMMAND_IDS.LIST_INDEXED_FILES]: "インデックスされたすべてのファイルをリスト（デバッグ）",
+  [COMMAND_IDS.LOAD_COPILOT_CHAT_CONVERSATION]: "Copilotチャットの会話を読み込む",
+  [COMMAND_IDS.NEW_CHAT]: "新規Copilotチャット",
+  [COMMAND_IDS.OPEN_COPILOT_CHAT_WINDOW]: "Copilotチャットウィンドウを開く",
+  [COMMAND_IDS.REMOVE_FILES_FROM_COPILOT_INDEX]:
+    "Copilotインデックスからファイルを削除（デバッグ）",
+  [COMMAND_IDS.SEARCH_ORAMA_DB]: "セマンティックインデックスを検索（デバッグ）",
+  [COMMAND_IDS.TOGGLE_COPILOT_CHAT_WINDOW]: "Copilotチャットウィンドウの表示/非表示を切り替え",
+  [COMMAND_IDS.TOGGLE_AUTOCOMPLETE]: "オートコンプリートの表示/非表示を切り替え",
+  [COMMAND_IDS.ADD_SELECTION_TO_CHAT_CONTEXT]: "選択範囲をチャットコンテキストに追加",
+  [COMMAND_IDS.ADD_CUSTOM_COMMAND]: "新しいカスタムコマンドを追加",
+  [COMMAND_IDS.APPLY_CUSTOM_COMMAND]: "カスタムコマンドを適用",
 };
 
 export type CommandId = (typeof COMMAND_IDS)[keyof typeof COMMAND_IDS];
@@ -660,11 +662,11 @@ export const AUTOCOMPLETE_CONFIG = {
 
 export const RESTRICTION_MESSAGES = {
   NON_MARKDOWN_FILES_RESTRICTED:
-    "Non-markdown files are only available in Copilot Plus mode. Please upgrade to access this file type.",
+    "マークダウン以外のファイルはCopilot Plusモードでのみ利用可能です。このファイルタイプにアクセスするにはアップグレードしてください。",
   URL_PROCESSING_RESTRICTED:
-    "URL processing is only available in Copilot Plus mode. URLs will not be processed for context.",
+    "URL処理はCopilot Plusモードでのみ利用可能です。URLはコンテキストとして処理されません。",
   UNSUPPORTED_FILE_TYPE: (extension: string) =>
-    `${extension.toUpperCase()} files are not supported in the current mode.`,
+    `${extension.toUpperCase()}ファイルは現在のモードではサポートされていません。`,
 } as const;
 
 export const DEFAULT_SETTINGS: CopilotSettings = {

@@ -38,10 +38,19 @@ const components: Record<TabId, React.FC> = {
 };
 
 // tabs
+const tabLabels: Record<TabId, string> = {
+  basic: "基本",
+  model: "モデル",
+  QA: "QA",
+  command: "コマンド",
+  plus: "Plus",
+  advanced: "詳細",
+};
+
 const tabs: TabItemType[] = TAB_IDS.map((id) => ({
   id,
   icon: icons[id],
-  label: id.charAt(0).toUpperCase() + id.slice(1),
+  label: tabLabels[id],
 }));
 
 const SettingsContent: React.FC = () => {
@@ -101,7 +110,7 @@ const SettingsMainV2: React.FC<SettingsMainV2Props> = ({ plugin }) => {
         <div className="tw-flex tw-flex-col tw-gap-2">
           <h1 className="tw-flex tw-flex-col tw-gap-2 sm:tw-flex-row sm:tw-items-center sm:tw-justify-between">
             <div className="tw-flex tw-items-center tw-gap-2">
-              <span>Copilot Settings</span>
+              <span>Copilot 設定</span>
               <div className="tw-flex tw-items-center tw-gap-1">
                 <span className="tw-text-xs tw-text-muted">v{plugin.manifest.version}</span>
                 {latestVersion && (
@@ -113,10 +122,10 @@ const SettingsMainV2: React.FC<SettingsMainV2Props> = ({ plugin }) => {
                         rel="noopener noreferrer"
                         className="tw-text-xs tw-text-accent hover:tw-underline"
                       >
-                        (Update to v{latestVersion})
+                        (v{latestVersion}に更新)
                       </a>
                     ) : (
-                      <span className="tw-text-xs tw-text-normal"> (up to date)</span>
+                      <span className="tw-text-xs tw-text-normal"> (最新版)</span>
                     )}
                   </>
                 )}
@@ -124,7 +133,7 @@ const SettingsMainV2: React.FC<SettingsMainV2Props> = ({ plugin }) => {
             </div>
             <div className="tw-self-end sm:tw-self-auto">
               <Button variant="secondary" size="sm" onClick={handleReset}>
-                Reset Settings
+                設定をリセット
               </Button>
             </div>
           </h1>

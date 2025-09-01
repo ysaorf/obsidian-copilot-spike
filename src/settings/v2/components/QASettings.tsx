@@ -34,8 +34,8 @@ export const QASettings: React.FC = () => {
           {/* Enable Semantic Search (v3) */}
           <SettingItem
             type="switch"
-            title="Enable Semantic Search"
-            description="Enable semantic search for meaning-based document retrieval. When disabled, uses fast lexical search only. Use 'Refresh Vault Index' or 'Force Reindex Vault' to build the embedding index."
+            title="セマンティック検索を有効にする"
+            description="意味に基づいたドキュメント検索のためにセマンティック検索を有効にします。無効にすると、高速なレキシカル検索のみが使用されます。埋め込みインデックスを構築するには、「Vaultインデックスの更新」または「Vaultの強制再インデックス」を使用してください。"
             checked={settings.enableSemanticSearchV3}
             onCheckedChange={(checked) => {
               // Show confirmation modal with appropriate message
@@ -51,12 +51,12 @@ export const QASettings: React.FC = () => {
           {settings.enableSemanticSearchV3 && (
             <SettingItem
               type="select"
-              title="Embedding Model"
+              title="埋め込みモデル"
               description={
                 <div className="tw-space-y-2">
                   <div className="tw-flex tw-items-center tw-gap-1.5">
                     <span className="tw-font-medium tw-leading-none tw-text-accent">
-                      Powers Semantic Local Vault Search
+                      セマンティックローカルVault検索を強化します
                     </span>
                     <TooltipProvider delayDuration={0}>
                       <Tooltip>
@@ -65,14 +65,12 @@ export const QASettings: React.FC = () => {
                         </TooltipTrigger>
                         <TooltipContent className="tw-flex tw-max-w-96 tw-flex-col tw-gap-2">
                           <div className="tw-pt-2 tw-text-sm tw-text-muted">
-                            This model converts text into vector representations, essential for
-                            semantic search and Question Answering (QA) functionality. Changing the
-                            embedding model will:
+                            このモデルはテキストをベクトル表現に変換し、セマンティック検索と質問応答（QA）機能に不可欠です。埋め込みモデルを変更すると、次のようになります。
                           </div>
                           <ul className="tw-pl-4 tw-text-sm tw-text-muted">
-                            <li>Require rebuilding your vault&#39;s vector index</li>
-                            <li>Affect semantic search quality</li>
-                            <li>Impact Question Answering feature performance</li>
+                            <li>Vaultのベクトルインデックスの再構築が必要になります</li>
+                            <li>セマンティック検索の品質に影響します</li>
+                            <li>質問応答機能のパフォーマンスに影響します</li>
                           </ul>
                         </TooltipContent>
                       </Tooltip>
@@ -93,11 +91,11 @@ export const QASettings: React.FC = () => {
           {/* Auto-Index Strategy */}
           <SettingItem
             type="select"
-            title="Auto-Index Strategy"
+            title="自動インデックス戦略"
             description={
               <div className="tw-flex tw-items-center tw-gap-1.5">
                 <span className="tw-leading-none">
-                  Decide when you want the vault to be indexed.
+                  Vaultをインデックスするタイミングを決定します。
                 </span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
@@ -108,37 +106,39 @@ export const QASettings: React.FC = () => {
                       <div className="tw-space-y-2 tw-py-2">
                         <div className="tw-space-y-1">
                           <div className="tw-text-sm tw-text-muted">
-                            Choose when to index your vault:
+                            Vaultをインデックスするタイミングを選択してください:
                           </div>
                           <ul className="tw-list-disc tw-space-y-1 tw-pl-2 tw-text-sm">
                             <li>
                               <div className="tw-flex tw-items-center tw-gap-1">
                                 <strong className="tw-inline-block tw-whitespace-nowrap">
-                                  NEVER:
+                                  しない:
                                 </strong>
-                                <span>Manual indexing via command or refresh only</span>
+                                <span>コマンドまたは更新による手動インデックスのみ</span>
                               </div>
                             </li>
                             <li>
                               <div className="tw-flex tw-items-center tw-gap-1">
                                 <strong className="tw-inline-block tw-whitespace-nowrap">
-                                  ON STARTUP:
+                                  起動時:
                                 </strong>
-                                <span>Index updates when plugin loads or reloads</span>
+                                <span>
+                                  プラグインの読み込みまたは再読み込み時にインデックスを更新します
+                                </span>
                               </div>
                             </li>
                             <li>
                               <div className="tw-flex tw-items-center tw-gap-1">
                                 <strong className="tw-inline-block tw-whitespace-nowrap">
-                                  ON MODE SWITCH:
+                                  モード切り替え時:
                                 </strong>
-                                <span>Updates when entering QA mode (Recommended)</span>
+                                <span>QAモードに入るときに更新します（推奨）</span>
                               </div>
                             </li>
                           </ul>
                         </div>
                         <p className="tw-text-sm tw-text-callout-warning">
-                          Warning: Cost implications for large vaults with paid models
+                          警告: 有料モデルを使用する大規模なVaultではコストがかかる場合があります
                         </p>
                       </div>
                     </TooltipContent>
@@ -154,14 +154,14 @@ export const QASettings: React.FC = () => {
               label: strategy,
               value: strategy,
             }))}
-            placeholder="Strategy"
+            placeholder="戦略"
           />
 
           {/* Max Sources */}
           <SettingItem
             type="slider"
-            title="Max Sources"
-            description="Copilot goes through your vault to find relevant notes and passes the top N to the LLM. Default for N is 15. Increase if you want more notes included in the answer generation step."
+            title="最大ソース数"
+            description="CopilotはVaultを調べて関連するノートを見つけ、上位N個をLLMに渡します。Nのデフォルトは15です。回答生成ステップに含めるノートを増やしたい場合は、この値を増やしてください。"
             min={1}
             max={128}
             step={1}
@@ -175,8 +175,8 @@ export const QASettings: React.FC = () => {
               {/* Requests per Minute */}
               <SettingItem
                 type="slider"
-                title="Requests per Minute"
-                description="Default is 60. Decrease if you are rate limited by your embedding provider."
+                title="1分あたりのリクエスト数"
+                description="デフォルトは60です。埋め込みプロバイダーによってレート制限されている場合は、この値を減らしてください。"
                 min={10}
                 max={60}
                 step={10}
@@ -187,8 +187,8 @@ export const QASettings: React.FC = () => {
               {/* Embedding batch size */}
               <SettingItem
                 type="slider"
-                title="Embedding Batch Size"
-                description="Default is 16. Increase if you are rate limited by your embedding provider."
+                title="埋め込みバッチサイズ"
+                description="デフォルトは16です。埋め込みプロバイダーによってレート制限されている場合は、この値を増やしてください。"
                 min={1}
                 max={128}
                 step={1}
@@ -199,8 +199,8 @@ export const QASettings: React.FC = () => {
               {/* Number of Partitions */}
               <SettingItem
                 type="select"
-                title="Number of Partitions"
-                description="Number of partitions for Copilot index. Default is 1. Increase if you have issues indexing large vaults. Warning: Changes require clearing and rebuilding the index!"
+                title="パーティション数"
+                description="Copilotインデックスのパーティション数。デフォルトは1です。大規模なVaultのインデックス作成に問題がある場合は、この値を増やしてください。警告: 変更にはインデックスのクリアと再構築が必要です！"
                 value={String(settings.numPartitions || 1)}
                 onChange={(value) => updateSetting("numPartitions", Number(value))}
                 options={[
@@ -212,7 +212,7 @@ export const QASettings: React.FC = () => {
                   { label: "32", value: "32" },
                   { label: "40", value: "40" },
                 ]}
-                placeholder="Select partitions"
+                placeholder="パーティションを選択"
               />
             </>
           )}
@@ -220,8 +220,8 @@ export const QASettings: React.FC = () => {
           {/* Lexical Search RAM Limit */}
           <SettingItem
             type="slider"
-            title="Lexical Search RAM Limit"
-            description="Maximum RAM usage for full-text search index. Lower values use less memory but may limit search performance on large vaults. Default is 100 MB."
+            title="レキシカル検索RAM制限"
+            description="全文検索インデックスの最大RAM使用量。値を低くするとメモリ使用量は少なくなりますが、大規模なVaultでの検索パフォーマンスが制限される場合があります。デフォルトは100MBです。"
             min={20}
             max={1000}
             step={20}
@@ -233,8 +233,8 @@ export const QASettings: React.FC = () => {
           {/* Enable Folder and Graph Boosts */}
           <SettingItem
             type="switch"
-            title="Enable Folder and Graph Boosts"
-            description="Enable folder and graph-based relevance boosts for lexical search results. When disabled, provides pure keyword-based relevance scoring without folder or connection-based adjustments."
+            title="フォルダーとグラフのブーストを有効にする"
+            description="レキシカル検索結果のフォルダーおよびグラフベースの関連性ブーストを有効にします。無効にすると、フォルダーや接続ベースの調整なしで、純粋なキーワードベースの関連性スコアリングが提供されます。"
             checked={settings.enableLexicalBoosts}
             onCheckedChange={(checked) => updateSetting("enableLexicalBoosts", checked)}
           />
@@ -242,12 +242,11 @@ export const QASettings: React.FC = () => {
           {/* Exclusions */}
           <SettingItem
             type="custom"
-            title="Exclusions"
+            title="除外"
             description={
               <>
                 <p>
-                  Exclude folders, tags, note titles or file extensions from being indexed.
-                  Previously indexed files will remain until a force re-index is performed.
+                  フォルダー、タグ、ノートのタイトル、またはファイルの拡張子をインデックスから除外します。以前にインデックスされたファイルは、強制的に再インデックスされるまで残ります。
                 </p>
               </>
             }
@@ -259,23 +258,21 @@ export const QASettings: React.FC = () => {
                   app,
                   (value) => updateSetting("qaExclusions", value),
                   settings.qaExclusions,
-                  "Manage Exclusions"
+                  "除外の管理"
                 ).open()
               }
             >
-              Manage
+              管理
             </Button>
           </SettingItem>
 
           {/* Inclusions */}
           <SettingItem
             type="custom"
-            title="Inclusions"
+            title="包含"
             description={
               <p>
-                Index only the specified paths, tags, or note titles. Exclusions take precedence
-                over inclusions. Previously indexed files will remain until a force re-index is
-                performed.
+                指定されたパス、タグ、またはノートのタイトルのみをインデックスします。除外は包含よりも優先されます。以前にインデックスされたファイルは、強制的に再インデックスされるまで残ります。
               </p>
             }
           >
@@ -286,19 +283,19 @@ export const QASettings: React.FC = () => {
                   app,
                   (value) => updateSetting("qaInclusions", value),
                   settings.qaInclusions,
-                  "Manage Inclusions"
+                  "包含の管理"
                 ).open()
               }
             >
-              Manage
+              管理
             </Button>
           </SettingItem>
 
           {/* Enable Obsidian Sync */}
           <SettingItem
             type="switch"
-            title="Enable Obsidian Sync for Copilot index"
-            description="If enabled, store the semantic index in .obsidian so it syncs with Obsidian Sync. If disabled, store it under .copilot/ at the vault root."
+            title="CopilotインデックスのObsidian Syncを有効にする"
+            description="有効にすると、セマンティックインデックスが.obsidianに保存され、Obsidian Syncと同期します。無効にすると、Vaultのルートにある.copilot/に保存されます。"
             checked={settings.enableIndexSync}
             onCheckedChange={(checked) => updateSetting("enableIndexSync", checked)}
           />
@@ -306,8 +303,8 @@ export const QASettings: React.FC = () => {
           {/* Disable index loading on mobile */}
           <SettingItem
             type="switch"
-            title="Disable index loading on mobile"
-            description="When enabled, Copilot index won't be loaded on mobile devices to save resources. Only chat mode will be available. Any existing index from desktop sync will be preserved. Uncheck to enable QA modes on mobile."
+            title="モバイルでのインデックス読み込みを無効にする"
+            description="有効にすると、リソースを節約するためにCopilotインデックスがモバイルデバイスに読み込まれなくなります。チャットモードのみが利用可能です。デスクトップ同期からの既存のインデックスは保持されます。モバイルでQAモードを有効にするには、チェックを外してください。"
             checked={settings.disableIndexOnMobile}
             onCheckedChange={(checked) => updateSetting("disableIndexOnMobile", checked)}
           />

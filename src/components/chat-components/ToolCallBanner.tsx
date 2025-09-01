@@ -72,7 +72,7 @@ export const ToolCallBanner: React.FC<ToolCallBannerProps> = ({
           <div className="tw-flex tw-items-center tw-gap-2">
             <span className="tw-text-base">{emoji}</span>
             <span className="tw-font-medium">
-              {isExecuting ? "Calling" : "Called"} {displayName}
+              {isExecuting ? "呼び出し中" : "呼び出し完了"} {displayName}
               {isExecuting && "..."}
             </span>
             {isExecuting && confirmationMessage && (
@@ -90,7 +90,7 @@ export const ToolCallBanner: React.FC<ToolCallBannerProps> = ({
                     onAccept();
                   }}
                   className="hover:tw-bg-green-rgb/20 tw-rounded tw-p-1"
-                  title="Accept"
+                  title="承認"
                 >
                   <Check className="tw-size-4 tw-text-success" />
                 </button>
@@ -100,7 +100,7 @@ export const ToolCallBanner: React.FC<ToolCallBannerProps> = ({
                     onReject();
                   }}
                   className="hover:tw-bg-red-rgb/20 tw-rounded tw-p-1"
-                  title="Reject"
+                  title="拒否"
                 >
                   <X className="tw-size-4 tw-text-error" />
                 </button>
@@ -122,7 +122,7 @@ export const ToolCallBanner: React.FC<ToolCallBannerProps> = ({
           <div className="tw-border-t tw-border-border tw-px-3 tw-py-2.5 sm:tw-px-4 sm:tw-py-3">
             <div className="tw-text-sm tw-text-muted">
               <pre className="tw-overflow-x-auto tw-whitespace-pre-wrap tw-font-mono tw-text-xs">
-                {result ? ToolResultFormatter.format(toolName, result) : "No result available"}
+                {result ? ToolResultFormatter.format(toolName, result) : "結果がありません"}
               </pre>
             </div>
           </div>

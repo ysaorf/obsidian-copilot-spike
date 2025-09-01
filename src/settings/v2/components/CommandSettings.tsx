@@ -137,7 +137,12 @@ const SortableTableRow: React.FC<{
           >
             <PenLine className="tw-size-4" />
           </Button>
-          <Button variant="ghost" size="icon" onClick={() => onCopy(command)} title="Copy command">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => onCopy(command)}
+            title="コマンドをコピー"
+          >
             <Copy className="tw-size-4" />
           </Button>
           <Button
@@ -147,10 +152,10 @@ const SortableTableRow: React.FC<{
               new ConfirmModal(
                 app,
                 handleDelete,
-                `Are you sure you want to delete the command "${command.title}"? This will permanently remove the command file and cannot be undone.`,
-                "Delete Command",
-                "Delete",
-                "Cancel"
+                `コマンド「${command.title}」を削除してもよろしいですか？これにより、コマンドファイルが完全に削除され、元に戻すことはできません。`,
+                "コマンドを削除",
+                "削除",
+                "キャンセル"
               ).open();
             }}
           >
@@ -192,10 +197,10 @@ export const CommandSettings: React.FC = () => {
     try {
       await CustomCommandManager.getInstance().deleteCommand(command);
 
-      new Notice(`Command "${command.title}" deleted successfully!`);
+      new Notice(`コマンド「${command.title}」が正常に削除されました！`);
     } catch (error) {
-      console.error("Failed to delete command:", error);
-      new Notice("Failed to delete command. Please try again.");
+      console.error("コマンドの削除に失敗しました:", error);
+      new Notice("コマンドの削除に失敗しました。もう一度お試しください。");
       throw error;
     }
   };
@@ -214,8 +219,8 @@ export const CommandSettings: React.FC = () => {
         autoOrder: false,
       });
     } catch (error) {
-      console.error("Failed to copy command:", error);
-      new Notice("Failed to copy command. Please try again.");
+      console.error("コマンドのコピーに失敗しました:", error);
+      new Notice("コマンドのコピーに失敗しました。もう一度お試しください。");
     }
   };
 
@@ -245,18 +250,18 @@ export const CommandSettings: React.FC = () => {
     <div className="tw-space-y-4">
       <section>
         <div className="tw-mb-4 tw-flex tw-flex-col tw-gap-2">
-          <div className="tw-text-xl tw-font-bold">Custom Commands</div>
+          <div className="tw-text-xl tw-font-bold">カスタムコマンド</div>
           <div className="tw-text-sm tw-text-muted">
-            Custom commands are preset prompts that you can trigger in the editor by right-clicking
-            and selecting them from the context menu or by using a <code>/</code> command in the
-            chat to load them into your chat input.
+            カスタムコマンドは、エディターで右クリックしてコンテキストメニューから選択するか、チャットで{" "}
+            <code>/</code>{" "}
+            コマンドを使用してチャット入力に読み込むことでトリガーできる、プリセットのプロンプトです。
           </div>
         </div>
 
         <SettingItem
           type="text"
-          title="Custom Prompts Folder Name"
-          description="Folder where custom prompts are stored"
+          title="カスタムプロンプトのフォルダー名"
+          description="カスタムプロンプトが保存されるフォルダー"
           value={settings.customPromptsFolder}
           onChange={(value) => {
             updateSetting("customPromptsFolder", value);
@@ -266,8 +271,8 @@ export const CommandSettings: React.FC = () => {
         />
         <SettingItem
           type="switch"
-          title="Custom Prompt Templating"
-          description="Process variables like {activenote}, {foldername}, or {#tag} in prompts. Disable for raw prompts."
+          title="カスタムプロンプトのテンプレート化"
+          description="プロンプト内の{activenote}、{foldername}、{#tag}などの変数を処理します。生のプロンプトの場合は無効にしてください。"
           checked={settings.enableCustomPromptTemplating}
           onCheckedChange={(checked) => {
             updateSetting("enableCustomPromptTemplating", checked);
@@ -275,23 +280,23 @@ export const CommandSettings: React.FC = () => {
         />
         <SettingItem
           type="select"
-          title="Custom Prompts Sort Strategy"
-          description="Sort order for slash command menu prompts"
+          title="カスタムプロンプトの並べ替え戦略"
+          description="スラッシュコマンドメニューのプロンプトの並べ替え順"
           value={settings.promptSortStrategy}
           onChange={(value) => updateSetting("promptSortStrategy", value)}
           options={[
-            { label: "Recency", value: PromptSortStrategy.TIMESTAMP },
-            { label: "Alphabetical", value: PromptSortStrategy.ALPHABETICAL },
-            { label: "Manual", value: PromptSortStrategy.MANUAL },
+            { label: "最近使用した順", value: PromptSortStrategy.TIMESTAMP },
+            { label: "アルファベット順", value: PromptSortStrategy.ALPHABETICAL },
+            { label: "手動", value: PromptSortStrategy.MANUAL },
           ]}
         />
 
         <div className="tw-mb-4 tw-flex tw-items-start tw-gap-2 tw-rounded-md tw-border tw-border-solid tw-border-border tw-p-4 tw-text-muted">
           <Lightbulb className="tw-size-5" />{" "}
           <div>
-            Commands are automatically loaded from .md files in your custom prompts folder{" "}
-            <strong>{settings.customPromptsFolder}</strong>. Modifying the files will also update
-            the command settings.
+            コマンドは、カスタムプロンプトフォルダー「{" "}
+            <strong>{settings.customPromptsFolder}</strong>
+            」内の.mdファイルから自動的に読み込まれます。ファイルを変更すると、コマンド設定も更新されます。
           </div>
         </div>
 
@@ -304,12 +309,12 @@ export const CommandSettings: React.FC = () => {
                   new ConfirmModal(
                     app,
                     generateDefaultCommands,
-                    "This will add default commands to your custom prompts folder. Do you want to continue?",
-                    "Generate Default Commands"
+                    "これにより、デフォルトのコマンドがカスタムプロンプトフォルダーに追加されます。続行しますか？",
+                    "デフォルトのコマンドを生成"
                   ).open()
                 }
               >
-                Generate Default Commands
+                デフォルトのコマンドを生成
               </Button>
             </div>
             <Button
@@ -331,7 +336,7 @@ export const CommandSettings: React.FC = () => {
               }}
             >
               <Plus className="tw-size-4" />
-              Add Command
+              コマンドを追加
             </Button>
           </div>
           <DndContext
@@ -343,18 +348,17 @@ export const CommandSettings: React.FC = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead className="tw-w-10"></TableHead>
-                  <TableHead>Name</TableHead>
+                  <TableHead>名前</TableHead>
                   <TableHead className="tw-w-24 tw-text-center">
                     <div className="tw-flex tw-items-center tw-justify-center tw-gap-1">
-                      In Menu
+                      メニュー内
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Info className="tw-size-4" />
                           </TooltipTrigger>
                           <TooltipContent className="tw-max-w-xs tw-text-xs">
-                            If enabled, the command will be available in the context menu when you
-                            right-click in the editor.
+                            有効にすると、エディターで右クリックしたときにコンテキストメニューでコマンドが利用可能になります。
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -362,21 +366,20 @@ export const CommandSettings: React.FC = () => {
                   </TableHead>
                   <TableHead className="tw-w-28 tw-text-center">
                     <div className="tw-flex tw-items-center tw-justify-center tw-gap-1">
-                      Slash Cmd
+                      スラッシュコマンド
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Info className="tw-size-4" />
                           </TooltipTrigger>
                           <TooltipContent className="tw-max-w-xs tw-text-xs">
-                            If enabled, the command will be available as a slash command in the
-                            chat.
+                            有効にすると、チャットでスラッシュコマンドとしてコマンドが利用可能になります。
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
                     </div>
                   </TableHead>
-                  <TableHead className="tw-w-32 tw-text-center">Actions</TableHead>
+                  <TableHead className="tw-w-32 tw-text-center">アクション</TableHead>
                 </TableRow>
               </TableHeader>
               <SortableContext
@@ -387,7 +390,7 @@ export const CommandSettings: React.FC = () => {
                   {commands.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={5} className="tw-py-8 tw-text-center tw-text-muted">
-                        No custom prompt files found.
+                        カスタムプロンプトファイルが見つかりません。
                       </TableCell>
                     </TableRow>
                   ) : (

@@ -14,49 +14,49 @@ interface NotePrompt {
 }
 const SUGGESTED_PROMPTS: Record<string, NotePrompt> = {
   activeNote: {
-    title: "Active Note Insights",
+    title: "アクティブなノートのインサイト",
     prompts: [
-      `Provide three follow-up questions worded as if I'm asking you based on {activeNote}?`,
-      `What key questions does {activeNote} answer?`,
-      `Give me a quick recap of {activeNote} in two sentences.`,
+      `{activeNote}に基づいて、私があなたに尋ねているかのように3つのフォローアップの質問を提供してください。`,
+      `{activeNote}はどのような重要な質問に答えていますか？`,
+      `{activeNote}を2文で簡単に要約してください。`,
     ],
   },
   quoteNote: {
-    title: "Note Link Chat",
+    title: "ノートリンクチャット",
     prompts: [
-      `Based on [[<note>]], what improvements should we focus on next?`,
-      `Summarize the key points from [[<note>]].`,
-      `Summarize the recent updates from [[<note>]].`,
-      `Roast my writing in [[<note>]] and give concrete actionable feedback`,
+      `[[<note>]]に基づいて、次にどのような改善に焦点を当てるべきですか？`,
+      `[[<note>]]の要点をまとめてください。`,
+      `[[<note>]]の最近の更新を要約してください。`,
+      `[[<note>]]の私の文章を批評し、具体的で実行可能なフィードバックをください`,
     ],
   },
   fun: {
-    title: "Test LLM",
+    title: "LLMをテスト",
     prompts: [
-      `9.11 and 9.8, which is bigger?`,
-      `What's the longest river in the world?`,
-      `If a lead ball and a feather are dropped simultaneously from the same height, which will reach the ground first?`,
+      `9.11と9.8、どちらが大きいですか？`,
+      `世界で最も長い川は何ですか？`,
+      `鉛の玉と羽を同じ高さから同時に落とした場合、どちらが先に地面に到達しますか？`,
     ],
   },
   qaVault: {
     title: "Vault Q&A",
     prompts: [
-      `What insights can I gather about <topic> from my notes?`,
-      `Explain <concept> based on my stored notes.`,
-      `Highlight important details on <topic> from my notes.`,
-      `Based on my notes on <topic>, what is the question that I should be asking, but am not?`,
+      `私のノートから<topic>についてどのような洞察が得られますか？`,
+      `保存されているノートに基づいて<concept>を説明してください。`,
+      `私のノートから<topic>に関する重要な詳細を強調してください。`,
+      `<topic>に関する私のノートに基づいて、私が尋ねるべきでありながら尋ねていない質問は何ですか？`,
     ],
   },
   copilotPlus: {
     title: "Copilot Plus",
     prompts: [
-      `Give me a recap of last week @vault`,
-      `What are the key takeaways from my notes on <topic> @vault`,
-      `Summarize <url> in under 10 bullet points`,
+      `先週の要約を教えて @vault`,
+      `<topic>に関する私のノートからの重要なポイントは何ですか @vault`,
+      `<url>を10個の箇条書きで要約してください`,
       `@youtube <video_url>`,
-      `@websearch what are most recent updates in the AI industry`,
-      `What are the key insights from this paper <arxiv_url>`,
-      `What new methods are proposed in this paper [[<note_with_embedded_pdf>]]`,
+      `@websearch AI業界の最新の更新情報は何ですか`,
+      `この論文<arxiv_url>からの重要な洞察は何ですか`,
+      `この論文[[<note_with_embedded_pdf>]]で提案されている新しい方法は何ですか`,
     ],
   },
 };
@@ -99,7 +99,7 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({ onClick }) =
     <div className="tw-flex tw-flex-col tw-gap-4">
       <Card className="tw-w-full tw-bg-transparent">
         <CardHeader className="tw-px-2">
-          <CardTitle>Suggested Prompts</CardTitle>
+          <CardTitle>提案プロンプト</CardTitle>
         </CardHeader>
         <CardContent className="tw-p-2 tw-pt-0">
           <div className="tw-flex tw-flex-col tw-gap-2">
@@ -124,7 +124,7 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({ onClick }) =
                         <PlusCircle className="tw-size-4" />
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Add to Chat</TooltipContent>
+                    <TooltipContent>チャットに追加</TooltipContent>
                   </Tooltip>
                 </div>
               </div>
@@ -134,19 +134,20 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({ onClick }) =
       </Card>
       {chainType === ChainType.VAULT_QA_CHAIN && (
         <div className="tw-rounded-md tw-border tw-border-solid tw-border-border tw-p-2 tw-text-sm">
-          Please note that this is a retrieval-based QA. Questions should contain keywords and
-          concepts that exist literally in your vault
+          これは検索ベースのQAであることに注意してください。質問には、Vaultに文字通り存在するキーワードと概念を含める必要があります
         </div>
       )}
       {chainType === ChainType.VAULT_QA_CHAIN &&
         indexVaultToVectorStore === VAULT_VECTOR_STORE_STRATEGY.NEVER && (
           <div className="tw-rounded-md tw-border tw-border-solid tw-border-border tw-p-2 tw-text-sm">
             <div>
-              <TriangleAlert className="tw-size-4" /> Your auto-index strategy is set to{" "}
-              <b>NEVER</b>. Before proceeding, click the{" "}
-              <span className="tw-text-accent">Refresh Index</span> button below or run the{" "}
-              <span className="tw-text-accent">Copilot command: Index (refresh) vault for QA</span>{" "}
-              to update the index.
+              <TriangleAlert className="tw-size-4" />{" "}
+              自動インデックス戦略がNEVERに設定されています。続行する前に、下の
+              <span className="tw-text-accent">インデックスの更新</span> ボタンをクリックするか、
+              <span className="tw-text-accent">
+                Copilotコマンド: QAのためにVaultをインデックス(更新)
+              </span>
+              を実行してインデックスを更新してください。
             </div>
           </div>
         )}

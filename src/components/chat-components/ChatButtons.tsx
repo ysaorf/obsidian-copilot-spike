@@ -48,27 +48,27 @@ export const ChatButtons: React.FC<ChatButtonsProps> = ({
         <>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost2" size="fit" onClick={onCopy} title="Copy">
+              <Button variant="ghost2" size="fit" onClick={onCopy} title="コピー">
                 {isCopied ? <Check className="tw-size-4" /> : <Copy className="tw-size-4" />}
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Copy</TooltipContent>
+            <TooltipContent>コピー</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button onClick={onEdit} variant="ghost2" size="fit" title="Edit">
+              <Button onClick={onEdit} variant="ghost2" size="fit" title="編集">
                 <PenSquare className="tw-size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Edit</TooltipContent>
+            <TooltipContent>編集</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button onClick={onDelete} variant="ghost2" size="fit" title="Delete">
+              <Button onClick={onDelete} variant="ghost2" size="fit" title="削除">
                 <Trash2 className="tw-size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Delete</TooltipContent>
+            <TooltipContent>削除</TooltipContent>
           </Tooltip>
         </>
       ) : (
@@ -76,11 +76,11 @@ export const ChatButtons: React.FC<ChatButtonsProps> = ({
           {hasSources && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button onClick={onShowSources} variant="ghost2" size="fit" title="Show Sources">
+                <Button onClick={onShowSources} variant="ghost2" size="fit" title="ソースを表示">
                   <LibraryBig className="tw-size-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Show Sources</TooltipContent>
+              <TooltipContent>ソースを表示</TooltipContent>
             </Tooltip>
           )}
           <Tooltip>
@@ -89,36 +89,36 @@ export const ChatButtons: React.FC<ChatButtonsProps> = ({
                 onClick={onInsertIntoEditor}
                 variant="ghost2"
                 size="fit"
-                title="Insert / Replace at cursor"
+                title="カーソル位置に挿入/置換"
               >
                 <TextCursorInput className="tw-size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Insert / Replace at cursor</TooltipContent>
+            <TooltipContent>カーソル位置に挿入/置換</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost2" size="fit" onClick={onCopy} title="Copy">
+              <Button variant="ghost2" size="fit" onClick={onCopy} title="コピー">
                 {isCopied ? <Check className="tw-size-4" /> : <Copy className="tw-size-4" />}
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Copy</TooltipContent>
+            <TooltipContent>コピー</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button onClick={onRegenerate} variant="ghost2" size="fit" title="Regenerate">
+              <Button onClick={onRegenerate} variant="ghost2" size="fit" title="再生成">
                 <RotateCw className="tw-size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Regenerate</TooltipContent>
+            <TooltipContent>再生成</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button onClick={onDelete} variant="ghost2" size="fit" title="Delete">
+              <Button onClick={onDelete} variant="ghost2" size="fit" title="削除">
                 <Trash2 className="tw-size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Delete</TooltipContent>
+            <TooltipContent>削除</TooltipContent>
           </Tooltip>
         </>
       )}

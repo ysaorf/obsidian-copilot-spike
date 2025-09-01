@@ -185,7 +185,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
 
   const handleAdd = () => {
     if (!validateFields()) {
-      new Notice("Please fill in all required fields");
+      new Notice("すべての必須フィールドを入力してください");
       return;
     }
 
@@ -224,7 +224,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
 
   const handleVerify = async () => {
     if (!validateFields()) {
-      new Notice("Please fill in all required fields");
+      new Notice("すべての必須フィールドを入力してください");
       return;
     }
 
@@ -232,11 +232,11 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
     try {
       const cleanedModel = getCleanedModel(model);
       await ping(cleanedModel);
-      new Notice("Model verification successful!");
+      new Notice("モデルの検証に成功しました！");
     } catch (err) {
       console.error(err);
       const errStr = err2String(err);
-      new Notice("Model verification failed: " + errStr);
+      new Notice("モデルの検証に失敗しました: " + errStr);
     } finally {
       setIsVerifying(false);
     }
@@ -248,12 +248,12 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
         case ChatModelProviders.OPENAI:
           return (
             <FormField
-              label="OpenAI Organization ID"
-              description="Enter OpenAI Organization ID if applicable"
+              label="OpenAI組織ID"
+              description="該当する場合はOpenAI組織IDを入力してください"
             >
               <Input
                 type="text"
-                placeholder="Enter OpenAI Organization ID if applicable"
+                placeholder="該当する場合はOpenAI組織IDを入力してください"
                 value={model.openAIOrgId || ""}
                 onChange={(e) => setModel({ ...model, openAIOrgId: e.target.value })}
               />
@@ -263,14 +263,14 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
           return (
             <>
               <FormField
-                label="Instance Name"
+                label="インスタンス名"
                 required
                 error={errors.instanceName}
-                errorMessage="Instance name is required"
+                errorMessage="インスタンス名は必須です"
               >
                 <Input
                   type="text"
-                  placeholder="Enter Azure OpenAI API Instance Name"
+                  placeholder="Azure OpenAI APIインスタンス名を入力してください"
                   value={model.azureOpenAIApiInstanceName || ""}
                   onChange={(e) => {
                     setModel({ ...model, azureOpenAIApiInstanceName: e.target.value });
@@ -281,15 +281,15 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
 
               {!isEmbeddingModel ? (
                 <FormField
-                  label="Deployment Name"
+                  label="デプロイ名"
                   required
                   error={errors.deploymentName}
-                  errorMessage="Deployment name is required"
-                  description="This is your actual model, no need to pass a model name separately."
+                  errorMessage="デプロイ名は必須です"
+                  description="これが実際のモデルです。モデル名を別途渡す必要はありません。"
                 >
                   <Input
                     type="text"
-                    placeholder="Enter Azure OpenAI API Deployment Name"
+                    placeholder="Azure OpenAI APIデプロイ名を入力してください"
                     value={model.azureOpenAIApiDeploymentName || ""}
                     onChange={(e) => {
                       setModel({ ...model, azureOpenAIApiDeploymentName: e.target.value });
@@ -299,14 +299,14 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
                 </FormField>
               ) : (
                 <FormField
-                  label="Embedding Deployment Name"
+                  label="埋め込みデプロイ名"
                   required
                   error={errors.embeddingDeploymentName}
-                  errorMessage="Embedding deployment name is required"
+                  errorMessage="埋め込みデプロイ名は必須です"
                 >
                   <Input
                     type="text"
-                    placeholder="Enter Azure OpenAI API Embedding Deployment Name"
+                    placeholder="Azure OpenAI API埋め込みデプロイ名を入力してください"
                     value={model.azureOpenAIApiEmbeddingDeploymentName || ""}
                     onChange={(e) => {
                       setModel({ ...model, azureOpenAIApiEmbeddingDeploymentName: e.target.value });
@@ -317,14 +317,14 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
               )}
 
               <FormField
-                label="API Version"
+                label="APIバージョン"
                 required
                 error={errors.apiVersion}
-                errorMessage="API version is required"
+                errorMessage="APIバージョンは必須です"
               >
                 <Input
                   type="text"
-                  placeholder="Enter Azure OpenAI API Version"
+                  placeholder="Azure OpenAI APIバージョンを入力してください"
                   value={model.azureOpenAIApiVersion || ""}
                   onChange={(e) => {
                     setModel({ ...model, azureOpenAIApiVersion: e.target.value });
@@ -349,11 +349,11 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
         className="tw-space-y-2 tw-rounded-lg tw-border tw-pt-4"
       >
         <div className="tw-flex tw-items-center tw-justify-between">
-          <Label>Additional {getProviderLabel(model.provider)} Settings</Label>
+          <Label>追加の{getProviderLabel(model.provider)}設定</Label>
           <CollapsibleTrigger asChild>
             <Button variant="ghost" size="sm" className="tw-w-9 tw-p-0">
               <ChevronDown className="tw-size-4" />
-              <span className="tw-sr-only">Toggle</span>
+              <span className="tw-sr-only">切り替え</span>
             </Button>
           </CollapsibleTrigger>
         </div>
@@ -393,20 +393,22 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
         ref={(el) => setDialogElement(el)}
       >
         <DialogHeader>
-          <DialogTitle>Add Custom {isEmbeddingModel ? "Embedding" : "Chat"} Model</DialogTitle>
-          <DialogDescription>Add a new model to your collection.</DialogDescription>
+          <DialogTitle>
+            カスタム{isEmbeddingModel ? "埋め込み" : "チャット"}モデルを追加
+          </DialogTitle>
+          <DialogDescription>コレクションに新しいモデルを追加します。</DialogDescription>
         </DialogHeader>
 
         <div className="tw-space-y-3">
           <FormField
-            label="Model Name"
+            label="モデル名"
             required
             error={errors.name}
-            errorMessage="Model name is required"
+            errorMessage="モデル名は必須です"
           >
             <Input
               type="text"
-              placeholder={`Enter model name (e.g. ${
+              placeholder={`モデル名を入力してください (例: ${
                 isEmbeddingModel ? "text-embedding-3-small" : "gpt-4"
               })`}
               value={model.name}
@@ -420,7 +422,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
           <FormField
             label={
               <div className="tw-flex tw-items-center tw-gap-1.5">
-                <span className="tw-leading-none">Display Name</span>
+                <span className="tw-leading-none">表示名</span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -428,10 +430,10 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
                     </TooltipTrigger>
                     <TooltipContent align="start" className="tw-max-w-96" side="bottom">
                       <div className="tw-flex tw-flex-col tw-gap-0.5 tw-text-sm tw-text-muted">
-                        <div className="tw-text-[12px] tw-font-bold">Suggested format:</div>
-                        <div className="tw-text-accent">[Source]-[Payment]:[Pretty Model Name]</div>
+                        <div className="tw-text-[12px] tw-font-bold">推奨フォーマット:</div>
+                        <div className="tw-text-accent">[ソース]-[支払い]:[きれいなモデル名]</div>
                         <div className="tw-text-[12px]">
-                          Example:
+                          例:
                           <li>Direct-Paid:Ds-r1</li>
                           <li>OpenRouter-Paid:Ds-r1</li>
                           <li>Perplexity-Paid:lg</li>
@@ -445,7 +447,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
           >
             <Input
               type="text"
-              placeholder="Custom display name (optional)"
+              placeholder="カスタム表示名 (オプション)"
               value={model.displayName || ""}
               onChange={(e) => {
                 setModel({ ...model, displayName: e.target.value });
@@ -453,10 +455,10 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
             />
           </FormField>
 
-          <FormField label="Provider">
+          <FormField label="プロバイダー">
             <Select value={model.provider} onValueChange={handleProviderChange}>
               <SelectTrigger>
-                <SelectValue placeholder="Select provider" />
+                <SelectValue placeholder="プロバイダーを選択" />
               </SelectTrigger>
               <SelectContent container={dialogElement}>
                 {Object.values(
@@ -472,7 +474,10 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
             </Select>
           </FormField>
 
-          <FormField label="Base URL" description="Leave it blank, unless you are using a proxy.">
+          <FormField
+            label="ベースURL"
+            description="プロキシを使用している場合を除き、空白のままにしてください。"
+          >
             <Input
               type="text"
               placeholder={getPlaceholderUrl() || "https://api.example.com/v1"}
@@ -481,16 +486,16 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
             />
           </FormField>
 
-          <FormField label="API Key">
+          <FormField label="APIキー">
             <PasswordInput
-              placeholder={`Enter ${providerInfo.label} API Key`}
+              placeholder={`${providerInfo.label}のAPIキーを入力してください`}
               value={model.apiKey || ""}
               onChange={(value) => setModel({ ...model, apiKey: value })}
             />
             {providerInfo.keyManagementURL && (
               <p className="tw-text-xs tw-text-muted">
                 <a href={providerInfo.keyManagementURL} target="_blank" rel="noopener noreferrer">
-                  Get {providerInfo.label} API Key
+                  {providerInfo.label}のAPIキーを取得
                 </a>
               </p>
             )}
@@ -499,7 +504,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
           <FormField
             label={
               <div className="tw-flex tw-items-center tw-gap-1.5">
-                <span className="tw-leading-none">Model Capabilities</span>
+                <span className="tw-leading-none">モデルの能力</span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -507,7 +512,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
                     </TooltipTrigger>
                     <TooltipContent align="start" className="tw-max-w-96" side="bottom">
                       <div className="tw-text-sm tw-text-muted">
-                        Only used to display model capabilities, does not affect model functionality
+                        モデルの能力を表示するためにのみ使用され、モデルの機能には影響しません
                       </div>
                     </TooltipContent>
                   </Tooltip>
@@ -558,7 +563,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
             />
             <Label htmlFor="enable-cors" className="tw-text-sm">
               <div className="tw-flex tw-items-center tw-gap-1.5">
-                <span>Enable CORS</span>
+                <span>CORSを有効にする</span>
                 <TooltipProvider delayDuration={0}>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -566,7 +571,7 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
                     </TooltipTrigger>
                     <TooltipContent align="start" className="tw-max-w-96" side="bottom">
                       <div className="tw-text-sm tw-text-muted">
-                        Only check this option when prompted that CORS is needed
+                        CORSが必要であると表示された場合にのみ、このオプションをオンにしてください
                       </div>
                     </TooltipContent>
                   </Tooltip>
@@ -576,16 +581,16 @@ export const ModelAddDialog: React.FC<ModelAddDialogProps> = ({
           </div>
           <div className="tw-flex tw-gap-2">
             <Button variant="secondary" onClick={handleAdd} disabled={isButtonDisabled()}>
-              Add Model
+              モデルを追加
             </Button>
             <Button variant="secondary" onClick={handleVerify} disabled={isButtonDisabled()}>
               {isVerifying ? (
                 <>
                   <Loader2 className="tw-mr-2 tw-size-4 tw-animate-spin" />
-                  Verify
+                  検証
                 </>
               ) : (
-                "Verify"
+                "検証"
               )}
             </Button>
           </div>
